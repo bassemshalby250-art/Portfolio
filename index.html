@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXORA STUDIO — Creative &amp; Technology Portfolio</title>
+  <meta
+    name="description"
+    content="NEXORA STUDIO, founded by Bassem Shalby and Taha. Software development, digital design, AI solutions, advertising, and media production."
+  />
+  <meta name="theme-color" content="#050608" />
+
+  <!-- Prevent theme flash before first paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("nexora-theme");
+        var prefersDark =
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "light" || saved === "dark" ? saved : prefersDark ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+
+  <!-- Typography: Space Grotesk (Headings) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Ambient Noise & Lighting Layer -->
+  <div class="ambient-glow ambient-glow--top" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--bottom" aria-hidden="true"></div>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="NEXORA STUDIO Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="32" height="32" rx="9" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.35" />
+            <path d="M10.5 25V11L25.5 25V11" stroke="url(#nexoraLogoGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <defs>
+              <linearGradient id="nexoraLogoGrad" x1="10" y1="11" x2="26" y2="25" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#4DA3FF" />
+                <stop offset="1" stop-color="#2D7FF9" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">NEXORA</span>
+          <span class="brand-sub">STUDIO</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#work" class="nav-link">Work</a>
+        <a href="#skills" class="nav-link">Technologies</a>
+        <a href="#team" class="nav-link">Team</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Toggle color theme"
+          title="Switch theme"
+        >
+          <span class="theme-icon theme-icon--sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon--moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </span>
+          <span class="theme-label" id="theme-label">Dark</span>
+        </button>
+
+        <a href="#contact" class="btn btn--sm btn--primary header-cta">Let's Talk</a>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Adaptive Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-nav" aria-label="Mobile Navigation">
+        <a href="#about" class="mobile-nav-link">About Us</a>
+        <a href="#services" class="mobile-nav-link">Our Services</a>
+        <a href="#work" class="mobile-nav-link">Selected Work</a>
+        <a href="#skills" class="mobile-nav-link">Skills &amp; Technologies</a>
+        <a href="#team" class="mobile-nav-link">Our Team</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 4. Homepage - Hero Section -->
+    <section class="hero" id="hero" aria-label="Hero">
+      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-grid-overlay" aria-hidden="true"></div>
+
+      <div class="container hero-container">
+        <div class="hero-content">
+          <div class="hero-top-meta reveal-up">
+            <span class="eyebrow">NEXORA STUDIO</span>
+            <div class="availability-pill" id="availability-pill" data-available="true" role="status" aria-live="polite">
+              <span class="availability-dot" aria-hidden="true"></span>
+              <span class="availability-text" id="availability-text">Available for select collaborations</span>
+            </div>
+          </div>
+
+          <h1 class="hero-title reveal-up" style="--delay: 80ms;">
+            WE TURN IDEAS INTO <span class="text-gradient">DIGITAL EXPERIENCES.</span>
+          </h1>
+
+          <p class="hero-subtitle reveal-up" style="--delay: 160ms;">
+            We combine technology, creativity, and innovation to build meaningful digital experiences,
+            powerful software solutions, and compelling visual content.
+          </p>
+
+          <div class="hero-actions reveal-up" style="--delay: 240ms;">
+            <a href="#work" class="btn btn--primary btn--lg">
+              <span>Explore Our Work</span>
+              <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M4 10h12M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn--ghost btn--lg">Let's Talk</a>
+          </div>
+
+          <div class="hero-disciplines reveal-up" style="--delay: 320ms;">
+            <span>Software Engineering</span>
+            <span class="dot-sep" aria-hidden="true"></span>
+            <span>Digital Design</span>
+            <span class="dot-sep" aria-hidden="true"></span>
+            <span>AI Solutions</span>
+            <span class="dot-sep" aria-hidden="true"></span>
+            <span>Media Production</span>
+          </div>
+        </div>
+
+        <!-- Subtle 3D Interactive Glass Prism Card -->
+        <div class="hero-visual reveal-up" style="--delay: 200ms;" aria-hidden="true">
+          <div class="prism-stage" id="hero-prism-stage">
+            <div class="prism-ring prism-ring--outer"></div>
+            <div class="prism-ring prism-ring--inner"></div>
+            <div class="prism-core glass-panel">
+              <div class="prism-core-header">
+                <span class="mono-tag">STUDIO // 01</span>
+                <span class="pulse-badge">ACTIVE</span>
+              </div>
+              <div class="prism-core-emblem">
+                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <polygon points="60,10 105,35 105,85 60,110 15,85 15,35" stroke="url(#prismStroke)" stroke-width="1.4" fill="url(#prismFill)" />
+                  <polygon points="60,26 90,43 90,77 60,94 30,77 30,43" stroke="currentColor" stroke-opacity="0.22" stroke-width="1" />
+                  <path d="M60 10V110M15 35L105 85M105 35L15 85" stroke="currentColor" stroke-opacity="0.14" stroke-width="1" />
+                  <circle cx="60" cy="60" r="8" fill="#3B82F6" />
+                  <defs>
+                    <linearGradient id="prismStroke" x1="15" y1="10" x2="105" y2="110" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#60A5FA" />
+                      <stop offset="1" stop-color="#1D4ED8" />
+                    </linearGradient>
+                    <linearGradient id="prismFill" x1="15" y1="10" x2="105" y2="110" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#3B82F6" stop-opacity="0.14" />
+                      <stop offset="1" stop-color="#2563EB" stop-opacity="0.03" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+              <div class="prism-core-footer">
+                <div>
+                  <span class="prism-label">Founders</span>
+                  <strong class="prism-value">Bassem Shalby &amp; Taha</strong>
+                </div>
+                <span class="prism-axis">CREATIVE × TECH</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About Us">
+        <span class="scroll-cue-line"></span>
+        <span class="scroll-cue-text">Scroll</span>
+      </a>
+    </section>
+
+    <!-- 5. About Us -->
+    <section class="section about" id="about">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-index">01 / ABOUT US</span>
+          <h2 class="section-title">CREATIVITY MEETS TECHNOLOGY.</h2>
+        </div>
+
+        <div class="about-layout">
+          <div class="about-copy reveal-up">
+            <p class="lead-paragraph">
+              We are Bassem and Taha, two creative minds driven by technology, innovation, and digital storytelling.
+            </p>
+            <p>
+              From developing digital products to producing cinematic advertising campaigns, we bring ideas to life
+              through thoughtful design, modern technology, and creative execution.
+            </p>
+            <p>
+              Our approach is simple: create meaningful work, solve real problems, and make every project stand out.
+            </p>
+          </div>
+
+          <div class="about-founders">
+            <article class="founder-mini-card glass-panel tilt-card reveal-up" data-founder="bassem">
+              <div class="founder-mini-top">
+                <div class="avatar-frame avatar-frame--sm" data-avatar="bassem">
+                  <img class="avatar-img" alt="Bassem Shalby" hidden />
+                  <span class="avatar-monogram" aria-hidden="true">BS</span>
+                </div>
+                <div>
+                  <span class="mono-tag">FOUNDER 01</span>
+                  <h3 class="founder-mini-name">Bassem Shalby</h3>
+                </div>
+              </div>
+              <p class="founder-mini-desc" data-founder-desc="bassem">
+                Co-founder working collaboratively across NEXORA STUDIO's software development, digital design, AI solutions, advertising, and media production.
+              </p>
+            </article>
+
+            <article class="founder-mini-card glass-panel tilt-card reveal-up" style="--delay: 100ms;" data-founder="taha">
+              <div class="founder-mini-top">
+                <div class="avatar-frame avatar-frame--sm" data-avatar="taha">
+                  <img class="avatar-img" alt="Taha" hidden />
+                  <span class="avatar-monogram" aria-hidden="true">T</span>
+                </div>
+                <div>
+                  <span class="mono-tag">FOUNDER 02</span>
+                  <h3 class="founder-mini-name">Taha</h3>
+                </div>
+              </div>
+              <p class="founder-mini-desc" data-founder-desc="taha">
+                Co-founder working collaboratively across NEXORA STUDIO's software development, digital design, AI solutions, advertising, and media production.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Our Services -->
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section-header section-header--split reveal-up">
+          <div>
+            <span class="section-index">02 / OUR SERVICES</span>
+            <h2 class="section-title">BUILT FOR IMPACT.</h2>
+          </div>
+          <p class="section-intro">
+            End-to-end execution across engineering, artificial intelligence, design, and commercial media.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card spotlight-card glass-panel reveal-up">
+            <div class="service-card-top">
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="14" rx="2" />
+                  <path d="M8 20h8M12 18v2M7 9l2.5 2L7 13M11.5 13H15" />
+                </svg>
+              </span>
+              <span class="service-num">01</span>
+            </div>
+            <h3 class="service-title">Web Development</h3>
+            <p class="service-desc">Modern, responsive, and high-performance websites.</p>
+          </article>
+
+          <article class="service-card spotlight-card glass-panel reveal-up" style="--delay: 50ms;">
+            <div class="service-card-top">
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                  <line x1="14" y1="4" x2="10" y2="20" />
+                </svg>
+              </span>
+              <span class="service-num">02</span>
+            </div>
+            <h3 class="service-title">Software Development</h3>
+            <p class="service-desc">Custom digital solutions designed around real business needs.</p>
+          </article>
+
+          <article class="service-card spotlight-card glass-panel reveal-up" style="--delay: 100ms;">
+            <div class="service-card-top">
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l2.2 4.8L19 10l-4.8 2.2L12 17l-2.2-4.8L5 10l4.8-2.2L12 3z" />
+                  <path d="M19 16l1 2.2L22 19l-2 1-1 2-1-2-2-1 2-0.8L19 16z" />
+                </svg>
+              </span>
+              <span class="service-num">03</span>
+            </div>
+            <h3 class="service-title">AI Solutions</h3>
+            <p class="service-desc">Intelligent workflows, AI-powered tools, and automation.</p>
+          </article>
+
+          <article class="service-card spotlight-card glass-panel reveal-up" style="--delay: 150ms;">
+            <div class="service-card-top">
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+                  <path d="M2 2l7.586 7.586" />
+                  <circle cx="11" cy="11" r="2" />
+                </svg>
+              </span>
+              <span class="service-num">04</span>
+            </div>
+            <h3 class="service-title">Graphic Design</h3>
+            <p class="service-desc">Creative visual identities and professional digital designs.</p>
+          </article>
+
+          <article class="service-card spotlight-card glass-panel reveal-up" style="--delay: 200ms;">
+            <div class="service-card-top">
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="6" width="14" height="12" rx="2" />
+                  <path d="M16 10l6-3v10l-6-3v-4z" />
+                </svg>
+              </span>
+              <span class="service-num">05</span>
+            </div>
+            <h3 class="service-title">Video Production</h3>
+            <p class="service-desc">Cinematic editing, visual storytelling, and commercial videos.</p>
+          </article>
+
+          <article class="service-card spotlight-card glass-panel reveal-up" style="--delay: 250ms;">
+            <div class="service-card-top">
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <polygon points="10 9 16 12 10 15 10 9" />
+                  <path d="M7 4v16M17 4v16" stroke-opacity="0.45" />
+                </svg>
+              </span>
+              <span class="service-num">06</span>
+            </div>
+            <h3 class="service-title">AI Commercial Production</h3>
+            <p class="service-desc">Creative advertising powered by modern AI tools.</p>
+          </article>
+
+          <article class="service-card service-card--wide spotlight-card glass-panel reveal-up" style="--delay: 300ms;">
+            <div class="service-card-top">
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 7h15l-1.5 9h-12L6 7z" />
+                  <path d="M6 7L5 4H2" />
+                  <circle cx="9.5" cy="19.5" r="1.5" />
+                  <circle cx="17.5" cy="19.5" r="1.5" />
+                </svg>
+              </span>
+              <span class="service-num">07</span>
+            </div>
+            <div class="service-wide-body">
+              <h3 class="service-title">E-commerce Development</h3>
+              <p class="service-desc">Modern online shopping experiences.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Selected Work - Portfolio -->
+    <section class="section work" id="work">
+      <div class="container">
+        <div class="section-header section-header--split reveal-up">
+          <div>
+            <span class="section-index">03 / SELECTED WORK</span>
+            <h2 class="section-title">PORTFOLIO.</h2>
+          </div>
+          <p class="section-intro">
+            Selected client advertising and digital commerce productions.
+          </p>
+        </div>
+
+        <!-- PROJECT 01 — MC COLA -->
+        <article class="project-showcase glass-panel reveal-up" id="project-mc-cola">
+          <div class="project-meta-bar">
+            <div class="project-badges">
+              <span class="project-index">PROJECT 01</span>
+              <span class="project-tag project-tag--accent">Real Client Project</span>
+            </div>
+            <span class="project-category">Commercial Advertising / AI Video Production</span>
+          </div>
+
+          <div class="project-header">
+            <h3 class="project-title">MC COLA</h3>
+            <p class="project-desc">
+              A commercial advertising project focused on creating visually engaging product campaigns through cinematic
+              scenes, creative storytelling, and AI-assisted video production.
+            </p>
+          </div>
+
+          <!-- Custom Video Player & Multi-Video Showcase -->
+          <div class="mc-player-shell">
+            <div class="video-stage" id="mc-video-stage">
+              <video
+                id="mc-video"
+                class="mc-video-element"
+                playsinline
+                preload="metadata"
+              ></video>
+
+              <!-- Graceful Ready / Drop-in State if original video files are not yet placed in assets/projects/mc-cola/ -->
+              <div class="video-fallback" id="mc-video-fallback">
+                <div class="video-fallback-inner">
+                  <span class="mono-tag">MC COLA // VIDEO REEL SLOT</span>
+                  <h4 id="mc-fallback-title">MC Cola — Campaign Cut 01</h4>
+                  <p id="mc-fallback-hint">
+                    Place your original MC Cola video files in
+                    <code>assets/projects/mc-cola/</code> or preview a local video file directly below.
+                  </p>
+                  <div class="video-fallback-actions">
+                    <label class="btn btn--primary btn--sm file-upload-btn">
+                      <input type="file" id="mc-local-video-input" accept="video/*" multiple hidden />
+                      <span>Load Local Video(s)</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Big Center Play Button Overlay -->
+              <button
+                type="button"
+                class="stage-play-overlay"
+                id="mc-stage-play"
+                aria-label="Play or pause MC Cola video"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="7 4 20 12 7 20 7 4" />
+                </svg>
+              </button>
+
+              <!-- Custom Cinema Control Bar -->
+              <div class="player-controls" id="mc-player-controls">
+                <div class="progress-wrap" id="mc-progress-wrap" role="slider" tabindex="0" aria-label="Seek video timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                  <div class="progress-track">
+                    <div class="progress-buffer" id="mc-progress-buffer"></div>
+                    <div class="progress-fill" id="mc-progress-fill"></div>
+                  </div>
+                </div>
+
+                <div class="controls-row">
+                  <div class="controls-left">
+                    <button type="button" class="ctrl-btn" id="mc-play-btn" aria-label="Play">
+                      <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <polygon points="6 4 20 12 6 20 6 4" />
+                      </svg>
+                      <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+                        <rect x="6" y="4" width="4" height="16" rx="1" />
+                        <rect x="14" y="4" width="4" height="16" rx="1" />
+                      </svg>
+                    </button>
+
+                    <button type="button" class="ctrl-btn" id="mc-mute-btn" aria-label="Mute or unmute">
+                      <svg class="icon-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" stroke-linecap="round" />
+                      </svg>
+                      <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" hidden>
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                        <line x1="23" y1="9" x2="17" y2="15" stroke-linecap="round" />
+                        <line x1="17" y1="9" x2="23" y2="15" stroke-linecap="round" />
+                      </svg>
+                    </button>
+
+                    <input
+                      type="range"
+                      id="mc-volume"
+                      class="volume-slider"
+                      min="0"
+                      max="1"
+                      step="0.05"
+                      value="1"
+                      aria-label="Volume"
+                    />
+
+                    <span class="time-readout" id="mc-time-readout">00:00 / 00:00</span>
+                  </div>
+
+                  <div class="controls-right">
+                    <button type="button" class="ctrl-pill" id="mc-speed-btn" aria-label="Playback speed">1.0x</button>
+
+                    <label class="ctrl-pill file-upload-pill" title="Add or replace local video files">
+                      <input type="file" id="mc-local-video-add" accept="video/*" multiple hidden />
+                      <span>+ Local File</span>
+                    </label>
+
+                    <button type="button" class="ctrl-btn" id="mc-fullscreen-btn" aria-label="Toggle fullscreen">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="15 3 21 3 21 9" />
+                        <polyline points="9 21 3 21 3 15" />
+                        <line x1="21" y1="3" x2="14" y2="10" />
+                        <line x1="3" y1="21" x2="10" y2="14" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Multiple Video Showcase Switcher -->
+            <div class="video-playlist" id="mc-video-playlist" role="list" aria-label="MC Cola commercial cuts">
+              <!-- Populated dynamically from site-config.js -->
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 02 — BESSO SNEAKERS -->
+        <article class="project-showcase project-showcase--bisso glass-panel reveal-up" id="project-bisso">
+          <div class="project-meta-bar">
+            <div class="project-badges">
+              <span class="project-index">PROJECT 02</span>
+              <span class="project-tag">E-commerce Showcase</span>
+            </div>
+            <span class="project-category">E-commerce / Digital Project</span>
+          </div>
+
+          <div class="bisso-grid">
+            <div class="bisso-info">
+              <h3 class="project-title">BESSO SNEAKERS</h3>
+              <p class="project-desc">
+                An e-commerce project focused on showcasing sneaker collections through a modern digital shopping
+                experience and organized product presentation.
+              </p>
+
+              <div class="bisso-actions">
+                <button
+                  type="button"
+                  class="btn btn--primary"
+                  id="bisso-expand-btn"
+                  aria-expanded="false"
+                  aria-controls="bisso-details-panel"
+                >
+                  <span>View Project Details</span>
+                  <svg class="expand-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M5 8l5 5 5-5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <a href="#" class="btn btn--ghost" id="bisso-live-link" hidden target="_blank" rel="noopener noreferrer">
+                  Open Project Files
+                </a>
+              </div>
+            </div>
+
+            <div class="bisso-preview-card" id="bisso-preview-card">
+              <img id="bisso-preview-img" class="bisso-preview-img" alt="Besso Sneakers project preview" hidden />
+              <div class="bisso-preview-placeholder" id="bisso-preview-placeholder">
+                <div class="bisso-wireframe" aria-hidden="true">
+                  <div class="wire-bar"><span></span><span></span><span></span></div>
+                  <div class="wire-hero">
+                    <span class="mono-tag">BESSO SNEAKERS</span>
+                    <strong>Sneaker Collection Showcase</strong>
+                  </div>
+                  <div class="wire-cards">
+                    <div class="wire-card"></div>
+                    <div class="wire-card"></div>
+                    <div class="wire-card"></div>
+                  </div>
+                </div>
+                <p class="bisso-slot-note">
+                  Drop your original files in <code>assets/projects/besso-sneakers/</code>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Expandable Project Details View -->
+          <div class="bisso-details-panel" id="bisso-details-panel" hidden>
+            <div class="bisso-details-inner">
+              <div class="bisso-details-grid">
+                <div class="detail-block">
+                  <span class="mono-tag">DISCIPLINE</span>
+                  <h4>E-commerce &amp; Digital Presentation</h4>
+                  <p>
+                    Structured around showcasing sneaker collections cleanly with a modern digital shopping presentation.
+                  </p>
+                </div>
+                <div class="detail-block">
+                  <span class="mono-tag">PROJECT ASSETS</span>
+                  <h4>Uploaded Project Files</h4>
+                  <p>
+                    Supports original Besso Sneakers screenshots and project files configured in
+                    <code>script.js</code> without adding unverified product claims.
+                  </p>
+                </div>
+              </div>
+
+              <div class="bisso-gallery" id="bisso-gallery">
+                <!-- Populated dynamically from script.js -->
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 8. Our Skills & Technologies -->
+    <section class="section skills" id="skills">
+      <div class="container">
+        <div class="section-header section-header--split reveal-up">
+          <div>
+            <span class="section-index">04 / CAPABILITIES</span>
+            <h2 class="section-title">SKILLS &amp; TECHNOLOGIES.</h2>
+          </div>
+          <p class="section-intro">
+            Core disciplines and technical stack powering our software, AI, and visual production work.
+          </p>
+        </div>
+
+        <ul class="skills-grid" aria-label="Skills and Technologies">
+          <li class="skill-card spotlight-card glass-panel reveal-up">
+            <span class="skill-badge">Markup</span>
+            <h3 class="skill-name">HTML</h3>
+          </li>
+          <li class="skill-card spotlight-card glass-panel reveal-up" style="--delay: 30ms;">
+            <span class="skill-badge">Styling</span>
+            <h3 class="skill-name">CSS</h3>
+          </li>
+          <li class="skill-card spotlight-card glass-panel reveal-up" style="--delay: 60ms;">
+            <span class="skill-badge">Language</span>
+            <h3 class="skill-name">JavaScript</h3>
+          </li>
+          <li class="skill-card spotlight-card glass-panel reveal-up" style="--delay: 90ms;">
+            <span class="skill-badge">Language</span>
+            <h3 class="skill-name">Python</h3>
+          </li>
+          <li class="skill-card spotlight-card glass-panel reveal-up" style="--delay: 120ms;">
+            <span class="skill-badge">Engineering</span>
+            <h3 class="skill-name">Web Development</h3>
+          </li>
+          <li class="skill-card spotlight-card glass-panel reveal-up" style="--delay: 150ms;">
+            <span class="skill-badge">Security</span>
+            <h3 class="skill-name">Cybersecurity</h3>
+          </li>
+          <li class="skill-card spotlight-card glass-panel reveal-up" style="--delay: 180ms;">
+            <span class="skill-badge">Intelligence</span>
+            <h3 class="skill-name">Artificial Intelligence</h3>
+          </li>
+          <li class="skill-card spotlight-card glass-panel reveal-up" style="--delay: 210ms;">
+            <span class="skill-badge">Visuals</span>
+            <h3 class="skill-name">Graphic Design</h3>
+          </li>
+          <li class="skill-card spotlight-card glass-panel reveal-up" style="--delay: 240ms;">
+            <span class="skill-badge">Motion</span>
+            <h3 class="skill-name">Video Editing</h3>
+          </li>
+          <li class="skill-card spotlight-card glass-panel reveal-up" style="--delay: 270ms;">
+            <span class="skill-badge">Commerce</span>
+            <h3 class="skill-name">E-commerce</h3>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 9. Our Team -->
+    <section class="section team" id="team">
+      <div class="container">
+        <div class="section-header section-header--split reveal-up">
+          <div>
+            <span class="section-index">05 / OUR TEAM</span>
+            <h2 class="section-title">THE FOUNDERS.</h2>
+          </div>
+          <p class="section-intro">
+            Both founders work collaboratively across all of NEXORA STUDIO's services.
+          </p>
+        </div>
+
+        <div class="team-grid">
+          <article class="team-card glass-panel tilt-card reveal-up">
+            <div class="team-portrait-wrap">
+              <div class="avatar-frame avatar-frame--lg" data-avatar="bassem">
+                <img class="avatar-img" alt="Bassem Shalby" hidden />
+                <span class="avatar-monogram" aria-hidden="true">BS</span>
+              </div>
+              <span class="team-tag">Founder 01</span>
+            </div>
+            <div class="team-body">
+              <h3 class="team-name">Bassem Shalby</h3>
+              <p class="team-role" data-founder-role="bassem">Co-Founder — Creative &amp; Technology</p>
+              <p class="team-desc" data-founder-desc="bassem">
+                Co-founder working collaboratively across NEXORA STUDIO's software development, digital design, AI solutions, advertising, and media production.
+              </p>
+            </div>
+          </article>
+
+          <article class="team-card glass-panel tilt-card reveal-up" style="--delay: 100ms;">
+            <div class="team-portrait-wrap">
+              <div class="avatar-frame avatar-frame--lg" data-avatar="taha">
+                <img class="avatar-img" alt="Taha" hidden />
+                <span class="avatar-monogram" aria-hidden="true">T</span>
+              </div>
+              <span class="team-tag">Founder 02</span>
+            </div>
+            <div class="team-body">
+              <h3 class="team-name">Taha</h3>
+              <p class="team-role" data-founder-role="taha">Co-Founder — Creative &amp; Technology</p>
+              <p class="team-desc" data-founder-desc="taha">
+                Co-founder working collaboratively across NEXORA STUDIO's software development, digital design, AI solutions, advertising, and media production.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Contact Section -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="contact-shell glass-panel reveal-up">
+          <div class="contact-info">
+            <span class="section-index">06 / CONTACT</span>
+            <h2 class="section-title contact-title">HAVE AN IDEA? LET'S BUILD IT.</h2>
+            <p class="contact-subtitle">
+              Have a project in mind? Let's turn your vision into a refined digital product, intelligent workflow, or
+              cinematic visual campaign.
+            </p>
+
+            <div class="contact-direct">
+              <div class="direct-item">
+                <span class="mono-tag">EMAIL</span>
+                <div class="email-copy-row">
+                  <a href="mailto:hello@nexorastudio.com" class="email-link" id="contact-email-link">
+                    hello@nexorastudio.com
+                  </a>
+                  <button type="button" class="copy-btn" id="copy-email-btn" aria-label="Copy email address">
+                    Copy
+                  </button>
+                </div>
+              </div>
+
+              <div class="direct-item">
+                <span class="mono-tag">SOCIALS</span>
+                <div class="social-links" id="contact-socials">
+                  <!-- Populated from script.js -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="contact-name">Your Name</label>
+                <input type="text" id="contact-name" name="name" placeholder="Name or organization" required />
+              </div>
+              <div class="field">
+                <label for="contact-email">Email Address</label>
+                <input type="email" id="contact-email" name="email" placeholder="you@domain.com" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="contact-service">Project Focus</label>
+              <select id="contact-service" name="service">
+                <option value="Web & Software Development">Web &amp; Software Development</option>
+                <option value="AI Solutions">AI Solutions</option>
+                <option value="AI Commercial & Video Production">AI Commercial &amp; Video Production</option>
+                <option value="Graphic Design">Graphic Design</option>
+                <option value="E-commerce Development">E-commerce Development</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="contact-message">Project Brief</label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="4"
+                placeholder="Tell us about your idea, timeline, and goals..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-footer">
+              <button type="submit" class="btn btn--primary btn--lg btn--full">Send Inquiry</button>
+              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>NEXORA STUDIO</strong>
+        <span>Bassem Shalby &amp; Taha</span>
+      </div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#skills">Technologies</a>
+        <a href="#team">Team</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p class="footer-copy">&copy; <span id="footer-year">2026</span> NEXORA STUDIO. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>

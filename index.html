@@ -10,7 +10,7 @@
   />
   <meta name="theme-color" content="#050608" />
 
-  <!-- Prevent theme flash before first paint -->
+  <!-- Prevent theme and language flash before first paint -->
   <script>
     (function () {
       try {
@@ -20,24 +20,2073 @@
           window.matchMedia("(prefers-color-scheme: dark)").matches;
         var theme = saved === "light" || saved === "dark" ? saved : prefersDark ? "dark" : "light";
         document.documentElement.setAttribute("data-theme", theme);
+
+        var savedLang = localStorage.getItem("nexora-lang");
+        var lang = savedLang === "ar" ? "ar" : "en";
+        document.documentElement.setAttribute("lang", lang);
+        document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
       } catch (e) {
         document.documentElement.setAttribute("data-theme", "dark");
       }
     })();
   </script>
 
-  <!-- Typography: Space Grotesk (Headings) & Inter (Body) -->
+  <!-- Typography: Space Grotesk (Headings), Inter (Body), Cairo (Arabic) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css" />
+  <style>
+/* ==========================================================================
+   NEXORA STUDIO — Design System & Responsive Styles
+   Headings: Space Grotesk | Body: Inter | Arabic: Cairo
+   ========================================================================== */
+
+:root {
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --container-max: 1240px;
+  --header-h: 76px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --theme-transition: background-color 0.35s var(--ease-out),
+    color 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out);
+}
+
+/* Dark Mode (Default) */
+:root[data-theme="dark"] {
+  --bg: #050608;
+  --bg-elevated: #0c0e14;
+  --bg-card: rgba(16, 19, 28, 0.72);
+  --bg-card-hover: rgba(22, 26, 38, 0.88);
+  --bg-header: rgba(5, 6, 8, 0.76);
+  --bg-input: rgba(255, 255, 255, 0.035);
+
+  --text-primary: #f5f7fb;
+  --text-secondary: #a1abbe;
+  --text-muted: #6f788c;
+
+  --border-subtle: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --accent: #3b82f6;
+  --accent-bright: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --accent-glow: rgba(59, 130, 246, 0.28);
+
+  --grid-line: rgba(255, 255, 255, 0.035);
+  --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.48);
+  --shadow-btn: 0 10px 28px rgba(37, 99, 235, 0.32);
+
+  --status-ok: #22c55e;
+  --status-ok-bg: rgba(34, 197, 94, 0.12);
+}
+
+/* Light Mode */
+:root[data-theme="light"] {
+  --bg: #f8f9fc;
+  --bg-elevated: #eef1f7;
+  --bg-card: rgba(255, 255, 255, 0.84);
+  --bg-card-hover: rgba(255, 255, 255, 0.98);
+  --bg-header: rgba(248, 249, 252, 0.82);
+  --bg-input: rgba(15, 23, 42, 0.035);
+
+  --text-primary: #0b0d14;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --border-subtle: rgba(15, 23, 42, 0.085);
+  --border-strong: rgba(15, 23, 42, 0.16);
+
+  --accent: #1d63e6;
+  --accent-bright: #2563eb;
+  --accent-soft: rgba(29, 99, 230, 0.1);
+  --accent-glow: rgba(29, 99, 230, 0.18);
+
+  --grid-line: rgba(15, 23, 42, 0.045);
+  --shadow-card: 0 20px 50px rgba(15, 23, 42, 0.07);
+  --shadow-btn: 0 10px 24px rgba(29, 99, 230, 0.22);
+
+  --status-ok: #15803d;
+  --status-ok-bg: rgba(21, 128, 61, 0.1);
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-primary);
+  background-color: var(--bg);
+  overflow-x: clip;
+  transition: var(--theme-transition);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+  padding: 0.15em 0.45em;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(18px, 4vw, 36px);
+}
+
+/* Ambient Lighting */
+.ambient-glow {
+  position: fixed;
+  pointer-events: none;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(130px);
+  opacity: 0.55;
+  transition: opacity 0.4s ease;
+}
+
+.ambient-glow--top {
+  top: -180px;
+  right: -120px;
+  width: 560px;
+  height: 560px;
+  background: radial-gradient(circle, var(--accent-glow), transparent 70%);
+}
+
+.ambient-glow--bottom {
+  bottom: -220px;
+  left: -160px;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.12), transparent 70%);
+}
+
+[data-theme="light"] .ambient-glow {
+  opacity: 0.35;
+}
+
+/* Typography & Shared Helpers */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  margin: 0;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+p {
+  margin: 0;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--text-primary) 15%, var(--accent-bright) 60%, #93c5fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme="light"] .text-gradient {
+  background: linear-gradient(135deg, #0b0d14 5%, var(--accent) 55%, #0284c7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.mono-tag {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+}
+
+.glass-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-card);
+  transition: var(--theme-transition), transform 0.35s var(--ease-out);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.94rem;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out),
+    background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn--sm {
+  min-height: 40px;
+  padding: 0 18px;
+  font-size: 0.86rem;
+}
+
+.btn--lg {
+  min-height: 52px;
+  padding: 0 28px;
+  font-size: 0.98rem;
+}
+
+.btn--full {
+  width: 100%;
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, var(--accent), #2563eb);
+  color: #ffffff;
+  box-shadow: var(--shadow-btn);
+}
+
+.btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(37, 99, 235, 0.38);
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.btn--ghost:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.btn-arrow {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.btn:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* Header & Adaptive Navigation */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--bg-header);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: var(--theme-transition);
+}
+
+.header-inner {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  color: var(--text-primary);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: 0.08em;
+}
+
+.brand-sub {
+  font-size: 0.64rem;
+  letter-spacing: 0.26em;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.desktop-nav {
+  display: none;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-link {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  position: relative;
+  padding: 6px 0;
+  transition: color 0.2s ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--accent-bright);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.28s var(--ease-out);
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--text-primary);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-toggle,
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+}
+
+.theme-toggle:hover,
+.lang-toggle:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.theme-icon {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+}
+
+[data-theme="dark"] .theme-icon--moon {
+  display: none;
+}
+
+[data-theme="light"] .theme-icon--sun {
+  display: none;
+}
+
+.theme-label {
+  display: none;
+}
+
+.header-cta {
+  display: none;
+}
+
+.mobile-menu-btn {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  cursor: pointer;
+}
+
+.mobile-menu-btn span {
+  width: 18px;
+  height: 1.8px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.mobile-menu-btn[aria-expanded="true"] span:first-child {
+  transform: translateY(3.9px) rotate(45deg);
+}
+
+.mobile-menu-btn[aria-expanded="true"] span:last-child {
+  transform: translateY(-3.9px) rotate(-45deg);
+}
+
+.mobile-drawer {
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg);
+  padding: 16px clamp(18px, 4vw, 36px) 24px;
+}
+
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.mobile-nav-link:hover {
+  background: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+@media (min-width: 768px) {
+  .theme-label {
+    display: inline;
+  }
+  .header-cta {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 980px) {
+  .desktop-nav {
+    display: flex;
+  }
+  .mobile-menu-btn,
+  .mobile-drawer {
+    display: none !important;
+  }
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  padding-top: calc(var(--header-h) + clamp(36px, 6vw, 72px));
+  padding-bottom: clamp(56px, 8vw, 96px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-grid-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse at 50% 42%, black 25%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 42%, black 25%, transparent 78%);
+}
+
+.hero-container {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(40px, 6vw, 64px);
+  align-items: center;
+}
+
+.hero-top-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--text-secondary);
+}
+
+.availability-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.availability-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--status-ok);
+  box-shadow: 0 0 0 4px var(--status-ok-bg);
+  animation: pulseDot 2.4s ease-in-out infinite;
+}
+
+.availability-pill[data-available="false"] .availability-dot {
+  background: #f59e0b;
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.16);
+  animation: none;
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.18); opacity: 0.72; }
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 6.2vw, 5.15rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+  max-width: 14ch;
+  margin-bottom: 24px;
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 1.55vw, 1.22rem);
+  color: var(--text-secondary);
+  max-width: 58ch;
+  margin-bottom: 34px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 42px;
+}
+
+.hero-disciplines {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.dot-sep {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* 3D Prism Stage */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.prism-stage {
+  position: relative;
+  width: min(100%, 380px);
+  aspect-ratio: 1 / 1.06;
+  display: grid;
+  place-items: center;
+  perspective: 1000px;
+}
+
+.prism-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed var(--border-strong);
+  pointer-events: none;
+}
+
+.prism-ring--outer {
+  width: 96%;
+  height: 96%;
+  animation: spinSlow 38s linear infinite;
+}
+
+.prism-ring--inner {
+  width: 76%;
+  height: 76%;
+  border-style: solid;
+  border-color: var(--accent-soft);
+  animation: spinSlow 24s linear infinite reverse;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.prism-core {
+  width: 82%;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease-out;
+}
+
+.prism-core-header,
+.prism-core-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pulse-badge {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+}
+
+.prism-core-emblem {
+  width: 140px;
+  margin-inline: auto;
+  color: var(--text-primary);
+  filter: drop-shadow(0 0 28px var(--accent-glow));
+}
+
+.prism-label {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.prism-value {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.prism-axis {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.scroll-cue-line {
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(to bottom, var(--accent-bright), transparent);
+}
+
+@media (min-width: 980px) {
+  .hero-container {
+    grid-template-columns: 1.25fr 0.85fr;
+  }
+  .scroll-cue {
+    display: flex;
+  }
+}
+
+/* Sections Common */
+.section {
+  padding-block: clamp(72px, 10vw, 132px);
+  position: relative;
+}
+
+.section-header {
+  margin-bottom: clamp(36px, 5vw, 58px);
+}
+
+.section-header--split {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section-index {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4.4vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.section-intro {
+  max-width: 44ch;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 860px) {
+  .section-header--split {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+/* About Us */
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(32px, 5vw, 56px);
+  align-items: start;
+}
+
+.about-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+}
+
+.lead-paragraph {
+  font-size: clamp(1.2rem, 2.2vw, 1.52rem);
+  line-height: 1.45;
+  color: var(--text-primary);
+  font-weight: 400;
+}
+
+.about-founders {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.founder-mini-card {
+  padding: 24px;
+  border-radius: var(--radius-md);
+}
+
+.founder-mini-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.founder-mini-name {
+  font-size: 1.24rem;
+  margin-top: 2px;
+}
+
+.founder-mini-desc {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.avatar-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--border-strong);
+  background: linear-gradient(135deg, var(--accent-soft), rgba(255, 255, 255, 0.03));
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.avatar-frame--sm {
+  width: 60px;
+  height: 60px;
+}
+
+.avatar-frame--lg {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-monogram {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+  color: var(--accent-bright);
+}
+
+.avatar-frame--lg .avatar-monogram {
+  font-size: 2.8rem;
+}
+
+@media (min-width: 960px) {
+  .about-layout {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+/* Services Grid & Spotlight Hover */
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.service-card {
+  position: relative;
+  padding: 28px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    var(--accent-soft),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card:hover {
+  border-color: rgba(77, 163, 255, 0.35);
+  transform: translateY(-4px);
+}
+
+.service-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.service-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+  display: grid;
+  place-items: center;
+  padding: 10px;
+}
+
+.service-num {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.service-title {
+  font-size: 1.26rem;
+  margin-bottom: 10px;
+}
+
+.service-desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+@media (min-width: 640px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .service-card--wide {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .services-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .service-card--wide {
+    grid-column: span 3;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+  .service-card--wide .service-card-top {
+    margin-bottom: 0;
+    gap: 18px;
+  }
+}
+
+/* Selected Work — Portfolio */
+.project-showcase {
+  padding: clamp(22px, 4vw, 40px);
+  border-radius: var(--radius-lg);
+  margin-bottom: 36px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.project-showcase:last-child {
+  margin-bottom: 0;
+}
+
+.project-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.project-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.project-index {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+}
+
+.project-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.project-tag--accent {
+  background: var(--accent-soft);
+  border-color: rgba(77, 163, 255, 0.35);
+  color: var(--accent-bright);
+}
+
+.project-category {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.project-header {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.project-title {
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+}
+
+.project-desc {
+  color: var(--text-secondary);
+  max-width: 66ch;
+}
+
+@media (min-width: 900px) {
+  .project-header {
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: end;
+  }
+}
+
+/* MC Cola Custom Video Player */
+.mc-player-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.video-stage {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 270px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #07090e;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.video-stage.has-fallback {
+  min-height: 380px;
+}
+
+@media (min-width: 520px) {
+  .video-stage.has-fallback {
+    min-height: 320px;
+  }
+}
+
+.mc-video-element {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #050608;
+}
+
+.video-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px 16px 132px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(59, 130, 246, 0.22), transparent 55%),
+    linear-gradient(160deg, #0b0e16 0%, #050608 100%);
+  color: #f4f6fb;
+  z-index: 2;
+}
+
+@media (min-width: 520px) {
+  .video-fallback {
+    padding: 20px 20px 96px;
+  }
+}
+
+.video-fallback[hidden] {
+  display: none;
+}
+
+.video-fallback-inner {
+  width: 100%;
+  max-width: 460px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.video-fallback-inner code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.video-fallback-inner h4 {
+  font-size: 1.3rem;
+}
+
+.video-fallback-inner p {
+  font-size: 0.9rem;
+  color: #a1abbe;
+}
+
+.stage-play-overlay {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: rgba(9, 12, 18, 0.72);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 3;
+  transition: transform 0.25s var(--ease-out), opacity 0.25s ease, background-color 0.25s ease;
+}
+
+.stage-play-overlay svg {
+  width: 26px;
+  height: 26px;
+  margin-left: 3px;
+}
+
+.stage-play-overlay:hover {
+  transform: scale(1.08);
+  background: var(--accent);
+}
+
+.video-stage.is-playing .stage-play-overlay {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.video-stage.has-fallback .stage-play-overlay {
+  display: none;
+}
+
+.player-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  padding: 22px 10px 10px;
+  background: linear-gradient(to top, rgba(4, 6, 10, 0.94), rgba(4, 6, 10, 0.55) 65%, transparent);
+  color: #f8fafc;
+}
+
+@media (min-width: 520px) {
+  .player-controls {
+    padding: 28px 16px 14px;
+  }
+}
+
+.progress-wrap {
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.progress-track {
+  position: relative;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+
+.progress-buffer {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: rgba(255, 255, 255, 0.32);
+}
+
+.progress-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+}
+
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 8px;
+  margin-top: 4px;
+}
+
+.controls-left,
+.controls-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ctrl-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+@media (min-width: 520px) {
+  .controls-left,
+  .controls-right {
+    gap: 8px;
+  }
+  .ctrl-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+}
+
+.ctrl-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.ctrl-btn:hover {
+  background: rgba(59, 130, 246, 0.35);
+  border-color: rgba(96, 165, 250, 0.55);
+}
+
+.volume-slider {
+  width: 68px;
+  accent-color: #3b82f6;
+  cursor: pointer;
+  display: none;
+}
+
+@media (min-width: 520px) {
+  .volume-slider {
+    display: inline-block;
+  }
+}
+
+.time-readout {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  margin-left: 4px;
+}
+
+.ctrl-pill {
+  min-height: 34px;
+  padding: 0 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.ctrl-pill:hover {
+  background: rgba(59, 130, 246, 0.35);
+}
+
+.video-playlist {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 720px) {
+  .video-playlist {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.playlist-item {
+  width: 100%;
+  text-align: left;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s var(--ease-out);
+}
+
+.playlist-item:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.playlist-item.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.playlist-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+}
+
+.playlist-item-title {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.playlist-item-sub {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+/* Bisso Sneakers */
+.bisso-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.bisso-info {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.bisso-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.expand-chevron {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.3s var(--ease-out);
+}
+
+#bisso-expand-btn[aria-expanded="true"] .expand-chevron {
+  transform: rotate(180deg);
+}
+
+.bisso-preview-card {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  overflow: hidden;
+  min-height: 250px;
+  display: grid;
+  place-items: center;
+}
+
+.bisso-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bisso-preview-placeholder {
+  width: 100%;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bisso-wireframe {
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  padding: 14px;
+}
+
+.wire-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.wire-bar span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.wire-hero {
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wire-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.wire-card {
+  height: 54px;
+  border-radius: 8px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+}
+
+.bisso-slot-note {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.bisso-details-panel {
+  margin-top: 26px;
+  padding-top: 26px;
+  border-top: 1px solid var(--border-subtle);
+  animation: fadeSlideIn 0.35s var(--ease-out);
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bisso-details-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.detail-block {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+}
+
+.detail-block h4 {
+  font-size: 1.05rem;
+  margin: 8px 0 6px;
+}
+
+.detail-block p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.bisso-gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.bisso-gallery-card {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  overflow: hidden;
+}
+
+.bisso-gallery-media {
+  aspect-ratio: 16 / 10;
+  display: grid;
+  place-items: center;
+  background: var(--bg-elevated);
+  padding: 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+}
+
+.bisso-gallery-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bisso-gallery-caption {
+  padding: 14px 16px;
+}
+
+.bisso-gallery-caption strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+}
+
+.bisso-gallery-caption span {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 820px) {
+  .bisso-grid {
+    grid-template-columns: 1fr 1.05fr;
+  }
+  .bisso-details-grid,
+  .bisso-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Skills & Technologies */
+.skills-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.skill-card {
+  position: relative;
+  padding: 22px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 112px;
+}
+
+.skill-badge {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+}
+
+.skill-name {
+  font-size: 1.12rem;
+  font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  .skills-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .skills-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* Team Section */
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.team-card {
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.team-portrait-wrap {
+  position: relative;
+}
+
+.team-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-header);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.team-name {
+  font-size: 1.55rem;
+  margin-bottom: 4px;
+}
+
+.team-role {
+  font-size: 0.9rem;
+  color: var(--accent-bright);
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.team-desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+@media (min-width: 768px) {
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Contact Section & Footer */
+.contact-shell {
+  padding: clamp(26px, 5vw, 52px);
+  border-radius: var(--radius-lg);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(32px, 5vw, 56px);
+}
+
+.contact-title {
+  margin-bottom: 16px;
+}
+
+.contact-subtitle {
+  color: var(--text-secondary);
+  max-width: 46ch;
+  margin-bottom: 32px;
+}
+
+.contact-direct {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.direct-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.email-copy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.email-link {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border-strong);
+  padding-bottom: 2px;
+}
+
+.email-link:hover {
+  color: var(--accent-bright);
+  border-color: var(--accent-bright);
+}
+
+.copy-btn {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-bright);
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.social-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.social-chip:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+  transform: translateY(-2px);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 600px) {
+  .form-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field select option {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.form-status {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  min-height: 1.4em;
+  color: var(--accent-bright);
+}
+
+@media (min-width: 960px) {
+  .contact-shell {
+    grid-template-columns: 0.95fr 1.05fr;
+    align-items: start;
+  }
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border-subtle);
+  padding-block: 34px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-brand strong {
+  font-family: var(--font-display);
+  letter-spacing: 0.1em;
+  font-size: 0.96rem;
+}
+
+.footer-brand span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.footer-links a:hover {
+  color: var(--text-primary);
+}
+
+.footer-copy {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Entrance & Scroll Reveal Animations */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s var(--ease-out) var(--delay, 0ms),
+    transform 0.7s var(--ease-out) var(--delay, 0ms);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .prism-ring--outer,
+  .prism-ring--inner,
+  .availability-dot {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   Bilingual RTL (Arabic) Typography & Layout Support
+   ========================================================================== */
+[dir="rtl"] body {
+  font-family: "Cairo", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] .btn,
+[dir="rtl"] .mono-tag,
+[dir="rtl"] .eyebrow,
+[dir="rtl"] .section-index,
+[dir="rtl"] .service-num,
+[dir="rtl"] .project-index,
+[dir="rtl"] .skill-badge,
+[dir="rtl"] .team-tag,
+[dir="rtl"] .pulse-badge,
+[dir="rtl"] .prism-axis,
+[dir="rtl"] .scroll-cue,
+[dir="rtl"] .field label {
+  font-family: "Cairo", "Space Grotesk", sans-serif;
+  letter-spacing: 0;
+}
+
+[dir="rtl"] .hero-title {
+  line-height: 1.15;
+  max-width: 16ch;
+}
+
+[dir="rtl"] .section-title {
+  line-height: 1.18;
+}
+
+[dir="rtl"] .btn-arrow {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .btn:hover .btn-arrow {
+  transform: scaleX(-1) translateX(4px);
+}
+
+[dir="rtl"] .nav-link::after {
+  transform-origin: left;
+}
+
+[dir="rtl"] .nav-link:hover::after,
+[dir="rtl"] .nav-link.is-active::after {
+  transform-origin: right;
+}
+
+[dir="rtl"] .team-tag {
+  left: auto;
+  right: 12px;
+}
+
+[dir="rtl"] .video-stage {
+  direction: ltr;
+}
+
+[dir="rtl"] .video-fallback-inner {
+  direction: rtl;
+}
+
+[dir="rtl"] .playlist-item {
+  text-align: right;
+}
+  </style>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip-link" href="#main-content" data-i18n="skipLink">Skip to main content</a>
 
   <!-- Ambient Noise & Lighting Layer -->
   <div class="ambient-glow ambient-glow--top" aria-hidden="true"></div>
@@ -66,15 +2115,25 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Primary Navigation">
-        <a href="#about" class="nav-link">About</a>
-        <a href="#services" class="nav-link">Services</a>
-        <a href="#work" class="nav-link">Work</a>
-        <a href="#skills" class="nav-link">Technologies</a>
-        <a href="#team" class="nav-link">Team</a>
-        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#about" class="nav-link" data-i18n="navAbout">About</a>
+        <a href="#services" class="nav-link" data-i18n="navServices">Services</a>
+        <a href="#work" class="nav-link" data-i18n="navWork">Work</a>
+        <a href="#skills" class="nav-link" data-i18n="navTech">Technologies</a>
+        <a href="#team" class="nav-link" data-i18n="navTeam">Team</a>
+        <a href="#contact" class="nav-link" data-i18n="navContact">Contact</a>
       </nav>
 
       <div class="header-actions">
+        <button
+          type="button"
+          class="lang-toggle"
+          id="lang-toggle"
+          aria-label="Switch language to Arabic"
+          title="Switch language"
+        >
+          <span id="lang-label">العربية</span>
+        </button>
+
         <button
           type="button"
           class="theme-toggle"
@@ -96,7 +2155,7 @@
           <span class="theme-label" id="theme-label">Dark</span>
         </button>
 
-        <a href="#contact" class="btn btn--sm btn--primary header-cta">Let's Talk</a>
+        <a href="#contact" class="btn btn--sm btn--primary header-cta" data-i18n="letsTalk">Let's Talk</a>
 
         <button
           type="button"
@@ -115,18 +2174,18 @@
     <!-- Mobile Adaptive Navigation Drawer -->
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <nav class="mobile-nav" aria-label="Mobile Navigation">
-        <a href="#about" class="mobile-nav-link">About Us</a>
-        <a href="#services" class="mobile-nav-link">Our Services</a>
-        <a href="#work" class="mobile-nav-link">Selected Work</a>
-        <a href="#skills" class="mobile-nav-link">Skills &amp; Technologies</a>
-        <a href="#team" class="mobile-nav-link">Our Team</a>
-        <a href="#contact" class="mobile-nav-link">Contact</a>
+        <a href="#about" class="mobile-nav-link" data-i18n="mobAbout">About Us</a>
+        <a href="#services" class="mobile-nav-link" data-i18n="mobServices">Our Services</a>
+        <a href="#work" class="mobile-nav-link" data-i18n="mobWork">Selected Work</a>
+        <a href="#skills" class="mobile-nav-link" data-i18n="mobSkills">Skills &amp; Technologies</a>
+        <a href="#team" class="mobile-nav-link" data-i18n="mobTeam">Our Team</a>
+        <a href="#contact" class="mobile-nav-link" data-i18n="navContact">Contact</a>
       </nav>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- 4. Homepage - Hero Section -->
+    <!-- Homepage - Hero Section -->
     <section class="hero" id="hero" aria-label="Hero">
       <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-grid-overlay" aria-hidden="true"></div>
@@ -141,33 +2200,33 @@
             </div>
           </div>
 
-          <h1 class="hero-title reveal-up" style="--delay: 80ms;">
+          <h1 class="hero-title reveal-up" style="--delay: 80ms;" data-i18n-html="heroTitle">
             WE TURN IDEAS INTO <span class="text-gradient">DIGITAL EXPERIENCES.</span>
           </h1>
 
-          <p class="hero-subtitle reveal-up" style="--delay: 160ms;">
+          <p class="hero-subtitle reveal-up" style="--delay: 160ms;" data-i18n="heroSubtitle">
             We combine technology, creativity, and innovation to build meaningful digital experiences,
             powerful software solutions, and compelling visual content.
           </p>
 
           <div class="hero-actions reveal-up" style="--delay: 240ms;">
             <a href="#work" class="btn btn--primary btn--lg">
-              <span>Explore Our Work</span>
+              <span data-i18n="exploreWork">Explore Our Work</span>
               <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                 <path d="M4 10h12M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </a>
-            <a href="#contact" class="btn btn--ghost btn--lg">Let's Talk</a>
+            <a href="#contact" class="btn btn--ghost btn--lg" data-i18n="letsTalk">Let's Talk</a>
           </div>
 
           <div class="hero-disciplines reveal-up" style="--delay: 320ms;">
-            <span>Software Engineering</span>
+            <span data-i18n="disc1">Software Engineering</span>
             <span class="dot-sep" aria-hidden="true"></span>
-            <span>Digital Design</span>
+            <span data-i18n="disc2">Digital Design</span>
             <span class="dot-sep" aria-hidden="true"></span>
-            <span>AI Solutions</span>
+            <span data-i18n="disc3">AI Solutions</span>
             <span class="dot-sep" aria-hidden="true"></span>
-            <span>Media Production</span>
+            <span data-i18n="disc4">Media Production</span>
           </div>
         </div>
 
@@ -178,8 +2237,8 @@
             <div class="prism-ring prism-ring--inner"></div>
             <div class="prism-core glass-panel">
               <div class="prism-core-header">
-                <span class="mono-tag">STUDIO // 01</span>
-                <span class="pulse-badge">ACTIVE</span>
+                <span class="mono-tag" data-i18n="prismTag">STUDIO // 01</span>
+                <span class="pulse-badge" data-i18n="prismActive">ACTIVE</span>
               </div>
               <div class="prism-core-emblem">
                 <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -201,10 +2260,10 @@
               </div>
               <div class="prism-core-footer">
                 <div>
-                  <span class="prism-label">Founders</span>
-                  <strong class="prism-value">Bassem Shalby &amp; Taha</strong>
+                  <span class="prism-label" data-i18n="foundersLabel">Founders</span>
+                  <strong class="prism-value" data-i18n="foundersNames">Bassem Shalby &amp; Taha</strong>
                 </div>
-                <span class="prism-axis">CREATIVE × TECH</span>
+                <span class="prism-axis" data-i18n="prismAxis">CREATIVE × TECH</span>
               </div>
             </div>
           </div>
@@ -213,28 +2272,28 @@
 
       <a href="#about" class="scroll-cue" aria-label="Scroll to About Us">
         <span class="scroll-cue-line"></span>
-        <span class="scroll-cue-text">Scroll</span>
+        <span class="scroll-cue-text" data-i18n="scrollCue">Scroll</span>
       </a>
     </section>
 
-    <!-- 5. About Us -->
+    <!-- About Us -->
     <section class="section about" id="about">
       <div class="container">
         <div class="section-header reveal-up">
-          <span class="section-index">01 / ABOUT US</span>
-          <h2 class="section-title">CREATIVITY MEETS TECHNOLOGY.</h2>
+          <span class="section-index" data-i18n="aboutIndex">01 / ABOUT US</span>
+          <h2 class="section-title" data-i18n="aboutTitle">CREATIVITY MEETS TECHNOLOGY.</h2>
         </div>
 
         <div class="about-layout">
           <div class="about-copy reveal-up">
-            <p class="lead-paragraph">
+            <p class="lead-paragraph" data-i18n="aboutP1">
               We are Bassem and Taha, two creative minds driven by technology, innovation, and digital storytelling.
             </p>
-            <p>
+            <p data-i18n="aboutP2">
               From developing digital products to producing cinematic advertising campaigns, we bring ideas to life
               through thoughtful design, modern technology, and creative execution.
             </p>
-            <p>
+            <p data-i18n="aboutP3">
               Our approach is simple: create meaningful work, solve real problems, and make every project stand out.
             </p>
           </div>
@@ -247,8 +2306,8 @@
                   <span class="avatar-monogram" aria-hidden="true">BS</span>
                 </div>
                 <div>
-                  <span class="mono-tag">FOUNDER 01</span>
-                  <h3 class="founder-mini-name">Bassem Shalby</h3>
+                  <span class="mono-tag" data-i18n="founder1Tag">FOUNDER 01</span>
+                  <h3 class="founder-mini-name" data-i18n="bassemName">Bassem Shalby</h3>
                 </div>
               </div>
               <p class="founder-mini-desc" data-founder-desc="bassem">
@@ -263,8 +2322,8 @@
                   <span class="avatar-monogram" aria-hidden="true">T</span>
                 </div>
                 <div>
-                  <span class="mono-tag">FOUNDER 02</span>
-                  <h3 class="founder-mini-name">Taha</h3>
+                  <span class="mono-tag" data-i18n="founder2Tag">FOUNDER 02</span>
+                  <h3 class="founder-mini-name" data-i18n="tahaName">Taha</h3>
                 </div>
               </div>
               <p class="founder-mini-desc" data-founder-desc="taha">
@@ -276,15 +2335,15 @@
       </div>
     </section>
 
-    <!-- 6. Our Services -->
+    <!-- Our Services -->
     <section class="section services" id="services">
       <div class="container">
         <div class="section-header section-header--split reveal-up">
           <div>
-            <span class="section-index">02 / OUR SERVICES</span>
-            <h2 class="section-title">BUILT FOR IMPACT.</h2>
+            <span class="section-index" data-i18n="servicesIndex">02 / OUR SERVICES</span>
+            <h2 class="section-title" data-i18n="servicesTitle">BUILT FOR IMPACT.</h2>
           </div>
-          <p class="section-intro">
+          <p class="section-intro" data-i18n="servicesIntro">
             End-to-end execution across engineering, artificial intelligence, design, and commercial media.
           </p>
         </div>
@@ -300,8 +2359,8 @@
               </span>
               <span class="service-num">01</span>
             </div>
-            <h3 class="service-title">Web Development</h3>
-            <p class="service-desc">Modern, responsive, and high-performance websites.</p>
+            <h3 class="service-title" data-i18n="svc1Title">Web Development</h3>
+            <p class="service-desc" data-i18n="svc1Desc">Modern, responsive, and high-performance websites.</p>
           </article>
 
           <article class="service-card spotlight-card glass-panel reveal-up" style="--delay: 50ms;">
@@ -315,8 +2374,8 @@
               </span>
               <span class="service-num">02</span>
             </div>
-            <h3 class="service-title">Software Development</h3>
-            <p class="service-desc">Custom digital solutions designed around real business needs.</p>
+            <h3 class="service-title" data-i18n="svc2Title">Software Development</h3>
+            <p class="service-desc" data-i18n="svc2Desc">Custom digital solutions designed around real business needs.</p>
           </article>
 
           <article class="service-card spotlight-card glass-panel reveal-up" style="--delay: 100ms;">
@@ -329,8 +2388,8 @@
               </span>
               <span class="service-num">03</span>
             </div>
-            <h3 class="service-title">AI Solutions</h3>
-            <p class="service-desc">Intelligent workflows, AI-powered tools, and automation.</p>
+            <h3 class="service-title" data-i18n="svc3Title">AI Solutions</h3>
+            <p class="service-desc" data-i18n="svc3Desc">Intelligent workflows, AI-powered tools, and automation.</p>
           </article>
 
           <article class="service-card spotlight-card glass-panel reveal-up" style="--delay: 150ms;">
@@ -345,8 +2404,8 @@
               </span>
               <span class="service-num">04</span>
             </div>
-            <h3 class="service-title">Graphic Design</h3>
-            <p class="service-desc">Creative visual identities and professional digital designs.</p>
+            <h3 class="service-title" data-i18n="svc4Title">Graphic Design</h3>
+            <p class="service-desc" data-i18n="svc4Desc">Creative visual identities and professional digital designs.</p>
           </article>
 
           <article class="service-card spotlight-card glass-panel reveal-up" style="--delay: 200ms;">
@@ -359,8 +2418,8 @@
               </span>
               <span class="service-num">05</span>
             </div>
-            <h3 class="service-title">Video Production</h3>
-            <p class="service-desc">Cinematic editing, visual storytelling, and commercial videos.</p>
+            <h3 class="service-title" data-i18n="svc5Title">Video Production</h3>
+            <p class="service-desc" data-i18n="svc5Desc">Cinematic editing, visual storytelling, and commercial videos.</p>
           </article>
 
           <article class="service-card spotlight-card glass-panel reveal-up" style="--delay: 250ms;">
@@ -374,8 +2433,8 @@
               </span>
               <span class="service-num">06</span>
             </div>
-            <h3 class="service-title">AI Commercial Production</h3>
-            <p class="service-desc">Creative advertising powered by modern AI tools.</p>
+            <h3 class="service-title" data-i18n="svc6Title">AI Commercial Production</h3>
+            <p class="service-desc" data-i18n="svc6Desc">Creative advertising powered by modern AI tools.</p>
           </article>
 
           <article class="service-card service-card--wide spotlight-card glass-panel reveal-up" style="--delay: 300ms;">
@@ -391,23 +2450,23 @@
               <span class="service-num">07</span>
             </div>
             <div class="service-wide-body">
-              <h3 class="service-title">E-commerce Development</h3>
-              <p class="service-desc">Modern online shopping experiences.</p>
+              <h3 class="service-title" data-i18n="svc7Title">E-commerce Development</h3>
+              <p class="service-desc" data-i18n="svc7Desc">Modern online shopping experiences.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 7. Selected Work - Portfolio -->
+    <!-- Selected Work - Portfolio -->
     <section class="section work" id="work">
       <div class="container">
         <div class="section-header section-header--split reveal-up">
           <div>
-            <span class="section-index">03 / SELECTED WORK</span>
-            <h2 class="section-title">PORTFOLIO.</h2>
+            <span class="section-index" data-i18n="workIndex">03 / SELECTED WORK</span>
+            <h2 class="section-title" data-i18n="workTitle">PORTFOLIO.</h2>
           </div>
-          <p class="section-intro">
+          <p class="section-intro" data-i18n="workIntro">
             Selected client advertising and digital commerce productions.
           </p>
         </div>
@@ -416,15 +2475,15 @@
         <article class="project-showcase glass-panel reveal-up" id="project-mc-cola">
           <div class="project-meta-bar">
             <div class="project-badges">
-              <span class="project-index">PROJECT 01</span>
-              <span class="project-tag project-tag--accent">Real Client Project</span>
+              <span class="project-index" data-i18n="p1Index">PROJECT 01</span>
+              <span class="project-tag project-tag--accent" data-i18n="p1Badge">Real Client Project</span>
             </div>
-            <span class="project-category">Commercial Advertising / AI Video Production</span>
+            <span class="project-category" data-i18n="p1Cat">Commercial Advertising / AI Video Production</span>
           </div>
 
           <div class="project-header">
             <h3 class="project-title">MC COLA</h3>
-            <p class="project-desc">
+            <p class="project-desc" data-i18n="p1Desc">
               A commercial advertising project focused on creating visually engaging product campaigns through cinematic
               scenes, creative storytelling, and AI-assisted video production.
             </p>
@@ -440,25 +2499,23 @@
                 preload="metadata"
               ></video>
 
-              <!-- Graceful Ready / Drop-in State if original video files are not yet placed in assets/projects/mc-cola/ -->
               <div class="video-fallback" id="mc-video-fallback">
                 <div class="video-fallback-inner">
-                  <span class="mono-tag">MC COLA // VIDEO REEL SLOT</span>
+                  <span class="mono-tag" data-i18n="mcSlotTag">MC COLA // VIDEO REEL SLOT</span>
                   <h4 id="mc-fallback-title">MC Cola — Campaign Cut 01</h4>
-                  <p id="mc-fallback-hint">
+                  <p id="mc-fallback-hint" data-i18n-html="mcFallbackHint">
                     Place your original MC Cola video files in
                     <code>assets/projects/mc-cola/</code> or preview a local video file directly below.
                   </p>
                   <div class="video-fallback-actions">
                     <label class="btn btn--primary btn--sm file-upload-btn">
                       <input type="file" id="mc-local-video-input" accept="video/*" multiple hidden />
-                      <span>Load Local Video(s)</span>
+                      <span data-i18n="loadLocalVideos">Load Local Video(s)</span>
                     </label>
                   </div>
                 </div>
               </div>
 
-              <!-- Big Center Play Button Overlay -->
               <button
                 type="button"
                 class="stage-play-overlay"
@@ -470,7 +2527,6 @@
                 </svg>
               </button>
 
-              <!-- Custom Cinema Control Bar -->
               <div class="player-controls" id="mc-player-controls">
                 <div class="progress-wrap" id="mc-progress-wrap" role="slider" tabindex="0" aria-label="Seek video timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
                   <div class="progress-track">
@@ -522,7 +2578,7 @@
 
                     <label class="ctrl-pill file-upload-pill" title="Add or replace local video files">
                       <input type="file" id="mc-local-video-add" accept="video/*" multiple hidden />
-                      <span>+ Local File</span>
+                      <span data-i18n="addLocalFile">+ Local File</span>
                     </label>
 
                     <button type="button" class="ctrl-btn" id="mc-fullscreen-btn" aria-label="Toggle fullscreen">
@@ -538,9 +2594,7 @@
               </div>
             </div>
 
-            <!-- Multiple Video Showcase Switcher -->
             <div class="video-playlist" id="mc-video-playlist" role="list" aria-label="MC Cola commercial cuts">
-              <!-- Populated dynamically from site-config.js -->
             </div>
           </div>
         </article>
@@ -549,16 +2603,16 @@
         <article class="project-showcase project-showcase--bisso glass-panel reveal-up" id="project-bisso">
           <div class="project-meta-bar">
             <div class="project-badges">
-              <span class="project-index">PROJECT 02</span>
-              <span class="project-tag">E-commerce Showcase</span>
+              <span class="project-index" data-i18n="p2Index">PROJECT 02</span>
+              <span class="project-tag" data-i18n="p2Badge">E-commerce Showcase</span>
             </div>
-            <span class="project-category">E-commerce / Digital Project</span>
+            <span class="project-category" data-i18n="p2Cat">E-commerce / Digital Project</span>
           </div>
 
           <div class="bisso-grid">
             <div class="bisso-info">
               <h3 class="project-title">BESSO SNEAKERS</h3>
-              <p class="project-desc">
+              <p class="project-desc" data-i18n="p2Desc">
                 An e-commerce project focused on showcasing sneaker collections through a modern digital shopping
                 experience and organized product presentation.
               </p>
@@ -571,12 +2625,12 @@
                   aria-expanded="false"
                   aria-controls="bisso-details-panel"
                 >
-                  <span>View Project Details</span>
+                  <span data-i18n="viewDetails">View Project Details</span>
                   <svg class="expand-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                     <path d="M5 8l5 5 5-5" stroke-linecap="round" stroke-linejoin="round" />
                   </svg>
                 </button>
-                <a href="#" class="btn btn--ghost" id="bisso-live-link" hidden target="_blank" rel="noopener noreferrer">
+                <a href="#" class="btn btn--ghost" id="bisso-live-link" hidden target="_blank" rel="noopener noreferrer" data-i18n="openFiles">
                   Open Project Files
                 </a>
               </div>
@@ -589,7 +2643,7 @@
                   <div class="wire-bar"><span></span><span></span><span></span></div>
                   <div class="wire-hero">
                     <span class="mono-tag">BESSO SNEAKERS</span>
-                    <strong>Sneaker Collection Showcase</strong>
+                    <strong data-i18n="bessoHero">Sneaker Collection Showcase</strong>
                   </div>
                   <div class="wire-cards">
                     <div class="wire-card"></div>
@@ -597,36 +2651,34 @@
                     <div class="wire-card"></div>
                   </div>
                 </div>
-                <p class="bisso-slot-note">
+                <p class="bisso-slot-note" data-i18n-html="bessoSlotNote">
                   Drop your original files in <code>assets/projects/besso-sneakers/</code>
                 </p>
               </div>
             </div>
           </div>
 
-          <!-- Expandable Project Details View -->
           <div class="bisso-details-panel" id="bisso-details-panel" hidden>
             <div class="bisso-details-inner">
               <div class="bisso-details-grid">
                 <div class="detail-block">
-                  <span class="mono-tag">DISCIPLINE</span>
-                  <h4>E-commerce &amp; Digital Presentation</h4>
-                  <p>
+                  <span class="mono-tag" data-i18n="bessoDiscTag">DISCIPLINE</span>
+                  <h4 data-i18n="bessoDiscTitle">E-commerce &amp; Digital Presentation</h4>
+                  <p data-i18n="bessoDiscDesc">
                     Structured around showcasing sneaker collections cleanly with a modern digital shopping presentation.
                   </p>
                 </div>
                 <div class="detail-block">
-                  <span class="mono-tag">PROJECT ASSETS</span>
-                  <h4>Uploaded Project Files</h4>
-                  <p>
+                  <span class="mono-tag" data-i18n="bessoAssetsTag">PROJECT ASSETS</span>
+                  <h4 data-i18n="bessoAssetsTitle">Uploaded Project Files</h4>
+                  <p data-i18n-html="bessoAssetsDesc">
                     Supports original Besso Sneakers screenshots and project files configured in
-                    <code>script.js</code> without adding unverified product claims.
+                    <code>NEXORA_CONFIG</code> without adding unverified product claims.
                   </p>
                 </div>
               </div>
 
               <div class="bisso-gallery" id="bisso-gallery">
-                <!-- Populated dynamically from script.js -->
               </div>
             </div>
           </div>
@@ -634,73 +2686,73 @@
       </div>
     </section>
 
-    <!-- 8. Our Skills & Technologies -->
+    <!-- Our Skills & Technologies -->
     <section class="section skills" id="skills">
       <div class="container">
         <div class="section-header section-header--split reveal-up">
           <div>
-            <span class="section-index">04 / CAPABILITIES</span>
-            <h2 class="section-title">SKILLS &amp; TECHNOLOGIES.</h2>
+            <span class="section-index" data-i18n="skillsIndex">04 / CAPABILITIES</span>
+            <h2 class="section-title" data-i18n="skillsTitle">SKILLS &amp; TECHNOLOGIES.</h2>
           </div>
-          <p class="section-intro">
+          <p class="section-intro" data-i18n="skillsIntro">
             Core disciplines and technical stack powering our software, AI, and visual production work.
           </p>
         </div>
 
         <ul class="skills-grid" aria-label="Skills and Technologies">
           <li class="skill-card spotlight-card glass-panel reveal-up">
-            <span class="skill-badge">Markup</span>
+            <span class="skill-badge" data-i18n="sk1Tag">Markup</span>
             <h3 class="skill-name">HTML</h3>
           </li>
           <li class="skill-card spotlight-card glass-panel reveal-up" style="--delay: 30ms;">
-            <span class="skill-badge">Styling</span>
+            <span class="skill-badge" data-i18n="sk2Tag">Styling</span>
             <h3 class="skill-name">CSS</h3>
           </li>
           <li class="skill-card spotlight-card glass-panel reveal-up" style="--delay: 60ms;">
-            <span class="skill-badge">Language</span>
+            <span class="skill-badge" data-i18n="sk3Tag">Language</span>
             <h3 class="skill-name">JavaScript</h3>
           </li>
           <li class="skill-card spotlight-card glass-panel reveal-up" style="--delay: 90ms;">
-            <span class="skill-badge">Language</span>
+            <span class="skill-badge" data-i18n="sk4Tag">Language</span>
             <h3 class="skill-name">Python</h3>
           </li>
           <li class="skill-card spotlight-card glass-panel reveal-up" style="--delay: 120ms;">
-            <span class="skill-badge">Engineering</span>
-            <h3 class="skill-name">Web Development</h3>
+            <span class="skill-badge" data-i18n="sk5Tag">Engineering</span>
+            <h3 class="skill-name" data-i18n="sk5Name">Web Development</h3>
           </li>
           <li class="skill-card spotlight-card glass-panel reveal-up" style="--delay: 150ms;">
-            <span class="skill-badge">Security</span>
-            <h3 class="skill-name">Cybersecurity</h3>
+            <span class="skill-badge" data-i18n="sk6Tag">Security</span>
+            <h3 class="skill-name" data-i18n="sk6Name">Cybersecurity</h3>
           </li>
           <li class="skill-card spotlight-card glass-panel reveal-up" style="--delay: 180ms;">
-            <span class="skill-badge">Intelligence</span>
-            <h3 class="skill-name">Artificial Intelligence</h3>
+            <span class="skill-badge" data-i18n="sk7Tag">Intelligence</span>
+            <h3 class="skill-name" data-i18n="sk7Name">Artificial Intelligence</h3>
           </li>
           <li class="skill-card spotlight-card glass-panel reveal-up" style="--delay: 210ms;">
-            <span class="skill-badge">Visuals</span>
-            <h3 class="skill-name">Graphic Design</h3>
+            <span class="skill-badge" data-i18n="sk8Tag">Visuals</span>
+            <h3 class="skill-name" data-i18n="sk8Name">Graphic Design</h3>
           </li>
           <li class="skill-card spotlight-card glass-panel reveal-up" style="--delay: 240ms;">
-            <span class="skill-badge">Motion</span>
-            <h3 class="skill-name">Video Editing</h3>
+            <span class="skill-badge" data-i18n="sk9Tag">Motion</span>
+            <h3 class="skill-name" data-i18n="sk9Name">Video Editing</h3>
           </li>
           <li class="skill-card spotlight-card glass-panel reveal-up" style="--delay: 270ms;">
-            <span class="skill-badge">Commerce</span>
-            <h3 class="skill-name">E-commerce</h3>
+            <span class="skill-badge" data-i18n="sk10Tag">Commerce</span>
+            <h3 class="skill-name" data-i18n="sk10Name">E-commerce</h3>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- 9. Our Team -->
+    <!-- Our Team -->
     <section class="section team" id="team">
       <div class="container">
         <div class="section-header section-header--split reveal-up">
           <div>
-            <span class="section-index">05 / OUR TEAM</span>
-            <h2 class="section-title">THE FOUNDERS.</h2>
+            <span class="section-index" data-i18n="teamIndex">05 / OUR TEAM</span>
+            <h2 class="section-title" data-i18n="teamTitle">THE FOUNDERS.</h2>
           </div>
-          <p class="section-intro">
+          <p class="section-intro" data-i18n="teamIntro">
             Both founders work collaboratively across all of NEXORA STUDIO's services.
           </p>
         </div>
@@ -712,10 +2764,10 @@
                 <img class="avatar-img" alt="Bassem Shalby" hidden />
                 <span class="avatar-monogram" aria-hidden="true">BS</span>
               </div>
-              <span class="team-tag">Founder 01</span>
+              <span class="team-tag" data-i18n="founder1Tag">Founder 01</span>
             </div>
             <div class="team-body">
-              <h3 class="team-name">Bassem Shalby</h3>
+              <h3 class="team-name" data-i18n="bassemName">Bassem Shalby</h3>
               <p class="team-role" data-founder-role="bassem">Co-Founder — Creative &amp; Technology</p>
               <p class="team-desc" data-founder-desc="bassem">
                 Co-founder working collaboratively across NEXORA STUDIO's software development, digital design, AI solutions, advertising, and media production.
@@ -729,10 +2781,10 @@
                 <img class="avatar-img" alt="Taha" hidden />
                 <span class="avatar-monogram" aria-hidden="true">T</span>
               </div>
-              <span class="team-tag">Founder 02</span>
+              <span class="team-tag" data-i18n="founder2Tag">Founder 02</span>
             </div>
             <div class="team-body">
-              <h3 class="team-name">Taha</h3>
+              <h3 class="team-name" data-i18n="tahaName">Taha</h3>
               <p class="team-role" data-founder-role="taha">Co-Founder — Creative &amp; Technology</p>
               <p class="team-desc" data-founder-desc="taha">
                 Co-founder working collaboratively across NEXORA STUDIO's software development, digital design, AI solutions, advertising, and media production.
@@ -743,35 +2795,34 @@
       </div>
     </section>
 
-    <!-- 10. Contact Section -->
+    <!-- Contact Section -->
     <section class="section contact" id="contact">
       <div class="container">
         <div class="contact-shell glass-panel reveal-up">
           <div class="contact-info">
-            <span class="section-index">06 / CONTACT</span>
-            <h2 class="section-title contact-title">HAVE AN IDEA? LET'S BUILD IT.</h2>
-            <p class="contact-subtitle">
+            <span class="section-index" data-i18n="contactIndex">06 / CONTACT</span>
+            <h2 class="section-title contact-title" data-i18n="contactTitle">HAVE AN IDEA? LET'S BUILD IT.</h2>
+            <p class="contact-subtitle" data-i18n="contactSubtitle">
               Have a project in mind? Let's turn your vision into a refined digital product, intelligent workflow, or
               cinematic visual campaign.
             </p>
 
             <div class="contact-direct">
               <div class="direct-item">
-                <span class="mono-tag">EMAIL</span>
+                <span class="mono-tag" data-i18n="emailTag">EMAIL</span>
                 <div class="email-copy-row">
                   <a href="mailto:hello@nexorastudio.com" class="email-link" id="contact-email-link">
                     hello@nexorastudio.com
                   </a>
-                  <button type="button" class="copy-btn" id="copy-email-btn" aria-label="Copy email address">
+                  <button type="button" class="copy-btn" id="copy-email-btn" aria-label="Copy email address" data-i18n="copyBtn">
                     Copy
                   </button>
                 </div>
               </div>
 
               <div class="direct-item">
-                <span class="mono-tag">SOCIALS</span>
+                <span class="mono-tag" data-i18n="socialsTag">SOCIALS</span>
                 <div class="social-links" id="contact-socials">
-                  <!-- Populated from script.js -->
                 </div>
               </div>
             </div>
@@ -780,39 +2831,40 @@
           <form class="contact-form" id="contact-form" novalidate>
             <div class="form-row">
               <div class="field">
-                <label for="contact-name">Your Name</label>
-                <input type="text" id="contact-name" name="name" placeholder="Name or organization" required />
+                <label for="contact-name" data-i18n="lblName">Your Name</label>
+                <input type="text" id="contact-name" name="name" placeholder="Name or organization" data-i18n-placeholder="phName" required />
               </div>
               <div class="field">
-                <label for="contact-email">Email Address</label>
+                <label for="contact-email" data-i18n="lblEmail">Email Address</label>
                 <input type="email" id="contact-email" name="email" placeholder="you@domain.com" required />
               </div>
             </div>
 
             <div class="field">
-              <label for="contact-service">Project Focus</label>
+              <label for="contact-service" data-i18n="lblService">Project Focus</label>
               <select id="contact-service" name="service">
-                <option value="Web & Software Development">Web &amp; Software Development</option>
-                <option value="AI Solutions">AI Solutions</option>
-                <option value="AI Commercial & Video Production">AI Commercial &amp; Video Production</option>
-                <option value="Graphic Design">Graphic Design</option>
-                <option value="E-commerce Development">E-commerce Development</option>
+                <option value="Web & Software Development" data-i18n="opt1">Web &amp; Software Development</option>
+                <option value="AI Solutions" data-i18n="opt2">AI Solutions</option>
+                <option value="AI Commercial & Video Production" data-i18n="opt3">AI Commercial &amp; Video Production</option>
+                <option value="Graphic Design" data-i18n="opt4">Graphic Design</option>
+                <option value="E-commerce Development" data-i18n="opt5">E-commerce Development</option>
               </select>
             </div>
 
             <div class="field">
-              <label for="contact-message">Project Brief</label>
+              <label for="contact-message" data-i18n="lblMessage">Project Brief</label>
               <textarea
                 id="contact-message"
                 name="message"
                 rows="4"
                 placeholder="Tell us about your idea, timeline, and goals..."
+                data-i18n-placeholder="phMessage"
                 required
               ></textarea>
             </div>
 
             <div class="form-footer">
-              <button type="submit" class="btn btn--primary btn--lg btn--full">Send Inquiry</button>
+              <button type="submit" class="btn btn--primary btn--lg btn--full" data-i18n="sendBtn">Send Inquiry</button>
               <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
             </div>
           </form>
@@ -825,21 +2877,992 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <strong>NEXORA STUDIO</strong>
-        <span>Bassem Shalby &amp; Taha</span>
+        <span data-i18n="foundersNames">Bassem Shalby &amp; Taha</span>
       </div>
       <div class="footer-links">
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#work">Work</a>
-        <a href="#skills">Technologies</a>
-        <a href="#team">Team</a>
-        <a href="#contact">Contact</a>
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#services" data-i18n="navServices">Services</a>
+        <a href="#work" data-i18n="navWork">Work</a>
+        <a href="#skills" data-i18n="navTech">Technologies</a>
+        <a href="#team" data-i18n="navTeam">Team</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
       </div>
-      <p class="footer-copy">&copy; <span id="footer-year">2026</span> NEXORA STUDIO. All rights reserved.</p>
+      <p class="footer-copy" data-i18n-html="footerCopy">&copy; <span id="footer-year">2026</span> NEXORA STUDIO. All rights reserved.</p>
     </div>
   </footer>
 
   <!-- Script -->
-  <script src="script.js"></script>
+  <script>
+window.NEXORA_CONFIG = {
+  availability: {
+    available: true,
+    statusText: "Available for select Q1/Q2 2027 collaborations",
+    statusTextAr: "متاحون لتعاونات مختارة للربع الأول/الثاني 2027",
+  },
+  team: {
+    bassem: {
+      name: "Bassem Shalby",
+      label: "Founder 01",
+      role: "Co-Founder — Creative & Technology",
+      roleAr: "شريك مؤسس — الإبداع والتكنولوجيا",
+      image: "assets/team/bassem.jpg",
+      initials: "BS",
+      description:
+        "Co-founder working collaboratively across NEXORA STUDIO's software development, digital design, AI solutions, advertising, and media production.",
+      descriptionAr:
+        "شريك مؤسس يعمل بالتعاون في تطوير البرمجيات، التصميم الرقمي، حلول الذكاء الاصطناعي، الإعلانات، والإنتاج الإعلامي في NEXORA STUDIO.",
+    },
+    taha: {
+      name: "Taha",
+      label: "Founder 02",
+      role: "Co-Founder — Creative & Technology",
+      roleAr: "شريك مؤسس — الإبداع والتكنولوجيا",
+      image: "assets/team/taha.jpg",
+      initials: "T",
+      description:
+        "Co-founder working collaboratively across NEXORA STUDIO's software development, digital design, AI solutions, advertising, and media production.",
+      descriptionAr:
+        "شريك مؤسس يعمل بالتعاون في تطوير البرمجيات، التصميم الرقمي، حلول الذكاء الاصطناعي، الإعلانات، والإنتاج الإعلامي في NEXORA STUDIO.",
+    },
+  },
+  projects: {
+    mcCola: {
+      videos: [
+        {
+          id: "mc-cola-01",
+          title: "MC Cola — Campaign Cut 01",
+          titleAr: "إم سي كولا — نسخة الحملة 01",
+          subtitle: "Commercial Advertising / AI Video Production",
+          subtitleAr: "إعلان تجاري / إنتاج فيديو بالذكاء الاصطناعي",
+          src: "assets/projects/mc-cola/mc-cola-01.mp4",
+          poster: "assets/projects/mc-cola/mc-cola-01-poster.jpg",
+          durationLabel: "Commercial Spot",
+          durationLabelAr: "إعلان تجاري",
+        },
+        {
+          id: "mc-cola-02",
+          title: "MC Cola — Campaign Cut 02",
+          titleAr: "إم سي كولا — نسخة الحملة 02",
+          subtitle: "Cinematic Scenes & Visual Storytelling",
+          subtitleAr: "مشاهد سينمائية وسرد بصري",
+          src: "assets/projects/mc-cola/mc-cola-02.mp4",
+          poster: "assets/projects/mc-cola/mc-cola-02-poster.jpg",
+          durationLabel: "Brand Film",
+          durationLabelAr: "فيلم علامة تجارية",
+        },
+        {
+          id: "mc-cola-03",
+          title: "MC Cola — Campaign Cut 03",
+          titleAr: "إم سي كولا — نسخة الحملة 03",
+          subtitle: "AI-Assisted Product Motion",
+          subtitleAr: "تحريك منتجات بمساعدة الذكاء الاصطناعي",
+          src: "assets/projects/mc-cola/mc-cola-03.mp4",
+          poster: "assets/projects/mc-cola/mc-cola-03-poster.jpg",
+          durationLabel: "Product Cut",
+          durationLabelAr: "لقطة منتج",
+        },
+      ],
+    },
+    bissoSneakers: {
+      previewImage: "assets/projects/besso-sneakers/preview.jpg",
+      projectUrl: "",
+      mediaGallery: [
+        {
+          title: "Collection Showcase View",
+          titleAr: "عرض تشكيلة الأحذية",
+          src: "assets/projects/besso-sneakers/screen-01.jpg",
+          caption: "Organized sneaker collection presentation.",
+          captionAr: "عرض منظم لتشكيلة الأحذية الرياضية.",
+        },
+        {
+          title: "Digital Shopping Experience",
+          titleAr: "تجربة التسوق الرقمية",
+          src: "assets/projects/besso-sneakers/screen-02.jpg",
+          caption: "Modern e-commerce layout and product display.",
+          captionAr: "تصميم متجر إلكتروني عصري وعرض احترافي للمنتجات.",
+        },
+      ],
+    },
+  },
+  contact: {
+    email: "hello@nexorastudio.com",
+    location: "Remote / International",
+    socials: [
+      { label: "LinkedIn", href: "#" },
+      { label: "Behance", href: "#" },
+      { label: "Instagram", href: "#" },
+      { label: "GitHub", href: "#" },
+    ],
+  },
+};
+
+/* Bilingual Translation Dictionary */
+window.NEXORA_I18N = {
+  en: {
+    pageTitle: "NEXORA STUDIO — Creative & Technology Portfolio",
+    skipLink: "Skip to main content",
+    navAbout: "About",
+    navServices: "Services",
+    navWork: "Work",
+    navTech: "Technologies",
+    navTeam: "Team",
+    navContact: "Contact",
+    mobAbout: "About Us",
+    mobServices: "Our Services",
+    mobWork: "Selected Work",
+    mobSkills: "Skills & Technologies",
+    mobTeam: "Our Team",
+    letsTalk: "Let's Talk",
+    langToggleLabel: "العربية",
+    langToggleAria: "Switch language to Arabic",
+    themeDark: "Dark",
+    themeLight: "Light",
+    heroTitle: 'WE TURN IDEAS INTO <span class="text-gradient">DIGITAL EXPERIENCES.</span>',
+    heroSubtitle: "We combine technology, creativity, and innovation to build meaningful digital experiences, powerful software solutions, and compelling visual content.",
+    exploreWork: "Explore Our Work",
+    disc1: "Software Engineering",
+    disc2: "Digital Design",
+    disc3: "AI Solutions",
+    disc4: "Media Production",
+    prismTag: "STUDIO // 01",
+    prismActive: "ACTIVE",
+    foundersLabel: "Founders",
+    foundersNames: "Bassem Shalby & Taha",
+    prismAxis: "CREATIVE × TECH",
+    scrollCue: "Scroll",
+    aboutIndex: "01 / ABOUT US",
+    aboutTitle: "CREATIVITY MEETS TECHNOLOGY.",
+    aboutP1: "We are Bassem and Taha, two creative minds driven by technology, innovation, and digital storytelling.",
+    aboutP2: "From developing digital products to producing cinematic advertising campaigns, we bring ideas to life through thoughtful design, modern technology, and creative execution.",
+    aboutP3: "Our approach is simple: create meaningful work, solve real problems, and make every project stand out.",
+    founder1Tag: "FOUNDER 01",
+    founder2Tag: "FOUNDER 02",
+    bassemName: "Bassem Shalby",
+    tahaName: "Taha",
+    servicesIndex: "02 / OUR SERVICES",
+    servicesTitle: "BUILT FOR IMPACT.",
+    servicesIntro: "End-to-end execution across engineering, artificial intelligence, design, and commercial media.",
+    svc1Title: "Web Development",
+    svc1Desc: "Modern, responsive, and high-performance websites.",
+    svc2Title: "Software Development",
+    svc2Desc: "Custom digital solutions designed around real business needs.",
+    svc3Title: "AI Solutions",
+    svc3Desc: "Intelligent workflows, AI-powered tools, and automation.",
+    svc4Title: "Graphic Design",
+    svc4Desc: "Creative visual identities and professional digital designs.",
+    svc5Title: "Video Production",
+    svc5Desc: "Cinematic editing, visual storytelling, and commercial videos.",
+    svc6Title: "AI Commercial Production",
+    svc6Desc: "Creative advertising powered by modern AI tools.",
+    svc7Title: "E-commerce Development",
+    svc7Desc: "Modern online shopping experiences.",
+    workIndex: "03 / SELECTED WORK",
+    workTitle: "PORTFOLIO.",
+    workIntro: "Selected client advertising and digital commerce productions.",
+    p1Index: "PROJECT 01",
+    p1Badge: "Real Client Project",
+    p1Cat: "Commercial Advertising / AI Video Production",
+    p1Desc: "A commercial advertising project focused on creating visually engaging product campaigns through cinematic scenes, creative storytelling, and AI-assisted video production.",
+    mcSlotTag: "MC COLA // VIDEO REEL SLOT",
+    mcFallbackHint: "Place your original MC Cola video files in <code>assets/projects/mc-cola/</code> or preview a local video file directly below.",
+    loadLocalVideos: "Load Local Video(s)",
+    addLocalFile: "+ Local File",
+    p2Index: "PROJECT 02",
+    p2Badge: "E-commerce Showcase",
+    p2Cat: "E-commerce / Digital Project",
+    p2Desc: "An e-commerce project focused on showcasing sneaker collections through a modern digital shopping experience and organized product presentation.",
+    viewDetails: "View Project Details",
+    hideDetails: "Hide Project Details",
+    openFiles: "Open Project Files",
+    bessoHero: "Sneaker Collection Showcase",
+    bessoSlotNote: "Drop your original files in <code>assets/projects/besso-sneakers/</code>",
+    bessoDiscTag: "DISCIPLINE",
+    bessoDiscTitle: "E-commerce & Digital Presentation",
+    bessoDiscDesc: "Structured around showcasing sneaker collections cleanly with a modern digital shopping presentation.",
+    bessoAssetsTag: "PROJECT ASSETS",
+    bessoAssetsTitle: "Uploaded Project Files",
+    bessoAssetsDesc: "Supports original Besso Sneakers screenshots and project files configured in <code>NEXORA_CONFIG</code> without adding unverified product claims.",
+    skillsIndex: "04 / CAPABILITIES",
+    skillsTitle: "SKILLS & TECHNOLOGIES.",
+    skillsIntro: "Core disciplines and technical stack powering our software, AI, and visual production work.",
+    sk1Tag: "Markup",
+    sk2Tag: "Styling",
+    sk3Tag: "Language",
+    sk4Tag: "Language",
+    sk5Tag: "Engineering",
+    sk5Name: "Web Development",
+    sk6Tag: "Security",
+    sk6Name: "Cybersecurity",
+    sk7Tag: "Intelligence",
+    sk7Name: "Artificial Intelligence",
+    sk8Tag: "Visuals",
+    sk8Name: "Graphic Design",
+    sk9Tag: "Motion",
+    sk9Name: "Video Editing",
+    sk10Tag: "Commerce",
+    sk10Name: "E-commerce",
+    teamIndex: "05 / OUR TEAM",
+    teamTitle: "THE FOUNDERS.",
+    teamIntro: "Both founders work collaboratively across all of NEXORA STUDIO's services.",
+    contactIndex: "06 / CONTACT",
+    contactTitle: "HAVE AN IDEA? LET'S BUILD IT.",
+    contactSubtitle: "Have a project in mind? Let's turn your vision into a refined digital product, intelligent workflow, or cinematic visual campaign.",
+    emailTag: "EMAIL",
+    copyBtn: "Copy",
+    copiedBtn: "Copied",
+    socialsTag: "SOCIALS",
+    lblName: "Your Name",
+    phName: "Name or organization",
+    lblEmail: "Email Address",
+    lblService: "Project Focus",
+    opt1: "Web & Software Development",
+    opt2: "AI Solutions",
+    opt3: "AI Commercial & Video Production",
+    opt4: "Graphic Design",
+    opt5: "E-commerce Development",
+    lblMessage: "Project Brief",
+    phMessage: "Tell us about your idea, timeline, and goals...",
+    sendBtn: "Send Inquiry",
+    formErrRequired: "Please complete all required fields.",
+    formErrEmail: "Please enter a valid email address.",
+    formPrepared: "Inquiry prepared for {email}. Opening your mail client...",
+    footerCopy: '© <span id="footer-year">2026</span> NEXORA STUDIO. All rights reserved.',
+  },
+  ar: {
+    pageTitle: "NEXORA STUDIO — معرض الأعمال الإبداعي والتقني",
+    skipLink: "الانتقال إلى المحتوى الرئيسي",
+    navAbout: "من نحن",
+    navServices: "خدماتنا",
+    navWork: "أعمالنا",
+    navTech: "التقنيات",
+    navTeam: "الفريق",
+    navContact: "تواصل معنا",
+    mobAbout: "من نحن",
+    mobServices: "خدماتنا",
+    mobWork: "أعمال مختارة",
+    mobSkills: "المهارات والتقنيات",
+    mobTeam: "فريقنا",
+    letsTalk: "لنتحدث",
+    langToggleLabel: "EN",
+    langToggleAria: "التبديل إلى اللغة الإنجليزية",
+    themeDark: "داكن",
+    themeLight: "فاتح",
+    heroTitle: 'نحوّل الأفكار إلى <span class="text-gradient">تجارب رقمية.</span>',
+    heroSubtitle: "نجمع بين التكنولوجيا والإبداع والابتكار لبناء تجارب رقمية مؤثرة، وحلول برمجية قوية، ومحتوى بصري جذاب.",
+    exploreWork: "استكشف أعمالنا",
+    disc1: "هندسة البرمجيات",
+    disc2: "التصميم الرقمي",
+    disc3: "حلول الذكاء الاصطناعي",
+    disc4: "الإنتاج الإعلامي",
+    prismTag: "استوديو // 01",
+    prismActive: "نشط",
+    foundersLabel: "المؤسسون",
+    foundersNames: "باسم شلبي وطه",
+    prismAxis: "الإبداع × التقنية",
+    scrollCue: "مرر للأسفل",
+    aboutIndex: "01 / من نحن",
+    aboutTitle: "حيث يلتقي الإبداع بالتكنولوجيا.",
+    aboutP1: "نحن باسم وطه، عقلان مبدعان يدفعهما الشغف بالتكنولوجيا والابتكار والسرد القصصي الرقمي.",
+    aboutP2: "من تطوير المنتجات الرقمية إلى إنتاج الحملات الإعلانية السينمائية، نُحيي الأفكار من خلال التصميم المدروس والتقنية الحديثة والتنفيذ الإبداعي.",
+    aboutP3: "نهجنا بسيط: ابتكار أعمال ذات قيمة، وحل مشكلات حقيقية، وجعل كل مشروع يبرز بشكل فريد.",
+    founder1Tag: "المؤسس 01",
+    founder2Tag: "المؤسس 02",
+    bassemName: "باسم شلبي",
+    tahaName: "طه",
+    servicesIndex: "02 / خدماتنا",
+    servicesTitle: "مصممة لصنع التأثير.",
+    servicesIntro: "تنفيذ متكامل في مجالات الهندسة، والذكاء الاصطناعي، والتصميم، والإعلام التجاري.",
+    svc1Title: "تطوير المواقع الإلكترونية",
+    svc1Desc: "مواقع عصرية، متجاوبة، وعالية الأداء.",
+    svc2Title: "تطوير البرمجيات",
+    svc2Desc: "حلول رقمية مخصصة مصممة وفق احتياجات العمل الحقيقية.",
+    svc3Title: "حلول الذكاء الاصطناعي",
+    svc3Desc: "سير عمل ذكي، وأدوات مدعومة بالذكاء الاصطناعي، وأتمتة.",
+    svc4Title: "التصميم الجرافيكي",
+    svc4Desc: "هويات بصرية إبداعية وتصاميم رقمية احترافية.",
+    svc5Title: "إنتاج الفيديو",
+    svc5Desc: "مونتاج سينمائي، وسرد بصري، وفيديوهات تجارية.",
+    svc6Title: "الإنتاج الإعلاني بالذكاء الاصطناعي",
+    svc6Desc: "إعلانات إبداعية مدعومة بأحدث أدوات الذكاء الاصطناعي.",
+    svc7Title: "تطوير المتاجر الإلكترونية",
+    svc7Desc: "تجارب تسوق إلكترونية عصرية.",
+    workIndex: "03 / أعمال مختارة",
+    workTitle: "معرض الأعمال.",
+    workIntro: "مشاريع مختارة في الإعلانات التجارية والتجارة الرقمية.",
+    p1Index: "المشروع 01",
+    p1Badge: "مشروع عميل حقيقي",
+    p1Cat: "إعلانات تجارية / إنتاج فيديو بالذكاء الاصطناعي",
+    p1Desc: "مشروع إعلاني تجاري يركز على إنشاء حملات منتجات جذابة بصريًا من خلال مشاهد سينمائية، وسرد إبداعي، وإنتاج فيديو بمساعدة الذكاء الاصطناعي.",
+    mcSlotTag: "إم سي كولا // مساحة عرض الفيديو",
+    mcFallbackHint: "ضع ملفات فيديو إم سي كولا الأصلية في <code>assets/projects/mc-cola/</code> أو قم بمعاينة ملف فيديو محلي مباشرة بالأسفل.",
+    loadLocalVideos: "تحميل فيديو محلي",
+    addLocalFile: "+ ملف محلي",
+    p2Index: "المشروع 02",
+    p2Badge: "عرض متجر إلكتروني",
+    p2Cat: "تجارة إلكترونية / مشروع رقمي",
+    p2Desc: "مشروع متجر إلكتروني يركز على عرض تشكيلات الأحذية الرياضية من خلال تجربة تسوق رقمية عصرية وتقديم منظم للمنتجات.",
+    viewDetails: "عرض تفاصيل المشروع",
+    hideDetails: "إخفاء تفاصيل المشروع",
+    openFiles: "فتح ملفات المشروع",
+    bessoHero: "عرض تشكيلة الأحذية الرياضية",
+    bessoSlotNote: "ضع ملفاتك الأصلية في <code>assets/projects/besso-sneakers/</code>",
+    bessoDiscTag: "التخصص",
+    bessoDiscTitle: "التجارة الإلكترونية والعرض الرقمي",
+    bessoDiscDesc: "مصمم لعرض تشكيلات الأحذية الرياضية بوضوح مع تجربة تسوق رقمية حديثة.",
+    bessoAssetsTag: "أصول المشروع",
+    bessoAssetsTitle: "ملفات المشروع المرفوعة",
+    bessoAssetsDesc: "يدعم لقطات الشاشة وملفات مشروع Besso Sneakers الأصلية المضبوطة في <code>NEXORA_CONFIG</code>.",
+    skillsIndex: "04 / القدرات",
+    skillsTitle: "المهارات والتقنيات.",
+    skillsIntro: "التخصصات الأساسية والتقنيات التي تدعم أعمالنا في البرمجيات والذكاء الاصطناعي والإنتاج البصري.",
+    sk1Tag: "لغة ترميز",
+    sk2Tag: "تنسيق",
+    sk3Tag: "لغة برمجة",
+    sk4Tag: "لغة برمجة",
+    sk5Tag: "هندسة",
+    sk5Name: "تطوير الويب",
+    sk6Tag: "أمان",
+    sk6Name: "الأمن السيبراني",
+    sk7Tag: "ذكاء",
+    sk7Name: "الذكاء الاصطناعي",
+    sk8Tag: "مرئيات",
+    sk8Name: "التصميم الجرافيكي",
+    sk9Tag: "حركة",
+    sk9Name: "مونتاج الفيديو",
+    sk10Tag: "تجارة",
+    sk10Name: "التجارة الإلكترونية",
+    teamIndex: "05 / فريقنا",
+    teamTitle: "المؤسسون.",
+    teamIntro: "يعمل كلا المؤسسين معًا بشكل تعاوني في جميع خدمات NEXORA STUDIO.",
+    contactIndex: "06 / تواصل معنا",
+    contactTitle: "لديك فكرة؟ لنبنِها معًا.",
+    contactSubtitle: "هل لديك مشروع في ذهنك؟ دعنا نحوّل رؤيتك إلى منتج رقمي متقن، أو نظام عمل ذكي، أو حملة بصرية سينمائية.",
+    emailTag: "البريد الإلكتروني",
+    copyBtn: "نسخ",
+    copiedBtn: "تم النسخ",
+    socialsTag: "التواصل الاجتماعي",
+    lblName: "الاسم",
+    phName: "الاسم أو الجهة",
+    lblEmail: "البريد الإلكتروني",
+    lblService: "مجال المشروع",
+    opt1: "تطوير المواقع والبرمجيات",
+    opt2: "حلول الذكاء الاصطناعي",
+    opt3: "الإعلانات التجارية وإنتاج الفيديو بالذكاء الاصطناعي",
+    opt4: "التصميم الجرافيكي",
+    opt5: "تطوير المتاجر الإلكترونية",
+    lblMessage: "نبذة عن المشروع",
+    phMessage: "أخبرنا عن فكرتك، والجدول الزمني، وأهدافك...",
+    sendBtn: "إرسال الطلب",
+    formErrRequired: "يرجى إكمال جميع الحقول المطلوبة.",
+    formErrEmail: "يرجى إدخال بريد إلكتروني صحيح.",
+    formPrepared: "تم تجهيز الطلب لـ {email}. جاري فتح تطبيق البريد...",
+    footerCopy: '© <span id="footer-year">2026</span> NEXORA STUDIO. جميع الحقوق محفوظة.',
+  }
+};
+
+/* 3D Particle Canvas */
+(function () {
+  var canvas = document.getElementById("hero-canvas");
+  if (!canvas) return;
+  var ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  var prefersReducedMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var width = 0, height = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var particles = [], mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
+  var animId = null, isHeroVisible = true;
+
+  function getPalette() {
+    var isLight = document.documentElement.getAttribute("data-theme") === "light";
+    return isLight
+      ? { node: "29, 99, 230", secondary: "15, 23, 42", lineAlpha: 0.14, nodeAlpha: 0.55 }
+      : { node: "77, 163, 255", secondary: "245, 247, 251", lineAlpha: 0.16, nodeAlpha: 0.68 };
+  }
+
+  function createParticles() {
+    var count = width < 640 ? 34 : width < 1024 ? 52 : 72;
+    particles = [];
+    for (var i = 0; i < count; i++) {
+      particles.push({
+        x: (Math.random() - 0.5) * 2.2,
+        y: (Math.random() - 0.5) * 1.6,
+        z: Math.random() * 1.6 + 0.35,
+        vx: (Math.random() - 0.5) * 0.0009,
+        vy: (Math.random() - 0.5) * 0.0009,
+        vz: (Math.random() - 0.5) * 0.0006,
+        size: Math.random() * 1.9 + 0.9,
+        accent: i % 3 !== 0,
+      });
+    }
+  }
+
+  function resize() {
+    var rect = canvas.getBoundingClientRect();
+    width = rect.width || window.innerWidth;
+    height = rect.height || window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    createParticles();
+    if (prefersReducedMotion) renderFrame(false);
+  }
+
+  function project(p) {
+    var perspective = 1.25;
+    var depth = p.z + 0.45;
+    var scale = perspective / depth;
+    return {
+      x: width * 0.5 + (p.x + mouse.x * 0.14) * width * 0.48 * scale,
+      y: height * 0.5 + (p.y + mouse.y * 0.14) * height * 0.52 * scale,
+      scale: scale,
+    };
+  }
+
+  function renderFrame(animate) {
+    ctx.clearRect(0, 0, width, height);
+    var palette = getPalette();
+    mouse.x += (mouse.targetX - mouse.x) * 0.05;
+    mouse.y += (mouse.targetY - mouse.y) * 0.05;
+
+    var projected = [];
+    for (var i = 0; i < particles.length; i++) {
+      var p = particles[i];
+      if (animate) {
+        p.x += p.vx; p.y += p.vy; p.z += p.vz;
+        if (p.x > 1.2 || p.x < -1.2) p.vx *= -1;
+        if (p.y > 0.95 || p.y < -0.95) p.vy *= -1;
+        if (p.z > 1.95 || p.z < 0.3) p.vz *= -1;
+      }
+      projected.push({ pt: project(p), p: p });
+    }
+
+    var maxDist = width < 640 ? 115 : 155;
+    for (var a = 0; a < projected.length; a++) {
+      for (var b = a + 1; b < projected.length; b++) {
+        var dist = Math.hypot(projected[a].pt.x - projected[b].pt.x, projected[a].pt.y - projected[b].pt.y);
+        if (dist < maxDist) {
+          var alpha = (1 - dist / maxDist) * palette.lineAlpha;
+          ctx.strokeStyle = "rgba(" + palette.node + ", " + alpha.toFixed(3) + ")";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(projected[a].pt.x, projected[a].pt.y);
+          ctx.lineTo(projected[b].pt.x, projected[b].pt.y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    for (var k = 0; k < projected.length; k++) {
+      var item = projected[k];
+      var radius = Math.max(0.8, item.p.size * item.pt.scale * 0.85);
+      var colorRgb = item.p.accent ? palette.node : palette.secondary;
+      var nodeAlpha = Math.min(0.9, palette.nodeAlpha * item.pt.scale * 0.75);
+      ctx.fillStyle = "rgba(" + colorRgb + ", " + nodeAlpha.toFixed(3) + ")";
+      ctx.beginPath();
+      ctx.arc(item.pt.x, item.pt.y, radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function loop() {
+    if (!isHeroVisible || prefersReducedMotion) { animId = null; return; }
+    renderFrame(true);
+    animId = window.requestAnimationFrame(loop);
+  }
+
+  window.addEventListener("pointermove", function (e) {
+    if (prefersReducedMotion) return;
+    mouse.targetX = (e.clientX / window.innerWidth - 0.5) * 2;
+    mouse.targetY = (e.clientY / window.innerHeight - 0.5) * 2;
+  });
+
+  if ("IntersectionObserver" in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      isHeroVisible = entries[0].isIntersecting;
+      if (isHeroVisible && !animId && !prefersReducedMotion) loop();
+    }, { threshold: 0.05 });
+    obs.observe(canvas);
+  }
+
+  window.addEventListener("resize", resize);
+  resize();
+  if (!prefersReducedMotion) loop();
+})();
+
+/* Main Interactive & i18n Controller */
+(function () {
+  var config = window.NEXORA_CONFIG || {};
+  var i18n = window.NEXORA_I18N || {};
+  var prefersReducedMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var currentLang = document.documentElement.getAttribute("lang") === "ar" ? "ar" : "en";
+
+  function t(key) {
+    var dict = i18n[currentLang] || i18n.en || {};
+    return dict[key] !== undefined ? dict[key] : (i18n.en && i18n.en[key]) || key;
+  }
+
+  /* 1. Theme System */
+  var themeToggle = document.getElementById("theme-toggle");
+  var themeLabel = document.getElementById("theme-label");
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  function syncThemeLabel() {
+    var theme = document.documentElement.getAttribute("data-theme") || "dark";
+    if (themeLabel) {
+      themeLabel.textContent = theme === "dark" ? t("themeDark") : t("themeLight");
+    }
+  }
+
+  function applyTheme(theme, persist) {
+    document.documentElement.setAttribute("data-theme", theme);
+    syncThemeLabel();
+    if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#050608" : "#f8f9fc");
+    if (persist) {
+      try { localStorage.setItem("nexora-theme", theme); } catch (e) {}
+    }
+  }
+
+  applyTheme(document.documentElement.getAttribute("data-theme") || "dark", false);
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+      var current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark", true);
+    });
+  }
+
+  /* 2. Language System */
+  var langToggle = document.getElementById("lang-toggle");
+  var langLabel = document.getElementById("lang-label");
+
+  function hydrateDynamicText() {
+    var isAr = currentLang === "ar";
+    if (config.availability) {
+      var availText = document.getElementById("availability-text");
+      if (availText) {
+        availText.textContent = (isAr && config.availability.statusTextAr) ? config.availability.statusTextAr : config.availability.statusText;
+      }
+    }
+    ["bassem", "taha"].forEach(function (key) {
+      var founder = config.team && config.team[key];
+      if (!founder) return;
+      document.querySelectorAll('[data-founder-desc="' + key + '"]').forEach(function (el) {
+        el.textContent = (isAr && founder.descriptionAr) ? founder.descriptionAr : founder.description;
+      });
+      document.querySelectorAll('[data-founder-role="' + key + '"]').forEach(function (el) {
+        el.textContent = (isAr && founder.roleAr) ? founder.roleAr : founder.role;
+      });
+    });
+
+    var bissoExpandBtn = document.getElementById("bisso-expand-btn");
+    if (bissoExpandBtn) {
+      var expanded = bissoExpandBtn.getAttribute("aria-expanded") === "true";
+      var labelSpan = bissoExpandBtn.querySelector("span");
+      if (labelSpan) labelSpan.textContent = expanded ? t("hideDetails") : t("viewDetails");
+    }
+
+    var footerYear = document.getElementById("footer-year");
+    if (footerYear) footerYear.textContent = String(new Date().getFullYear());
+
+    if (typeof renderPlaylist === "function") renderPlaylist();
+    if (typeof renderBissoGallery === "function") renderBissoGallery();
+    syncThemeLabel();
+  }
+
+  function applyLanguage(lang, persist) {
+    currentLang = lang === "ar" ? "ar" : "en";
+    document.documentElement.setAttribute("lang", currentLang);
+    document.documentElement.setAttribute("dir", currentLang === "ar" ? "rtl" : "ltr");
+    document.title = t("pageTitle");
+
+    if (langLabel) langLabel.textContent = t("langToggleLabel");
+    if (langToggle) langToggle.setAttribute("aria-label", t("langToggleAria"));
+
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n");
+      el.textContent = t(key);
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-html");
+      el.innerHTML = t(key);
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-placeholder");
+      el.setAttribute("placeholder", t(key));
+    });
+
+    hydrateDynamicText();
+
+    if (persist) {
+      try { localStorage.setItem("nexora-lang", currentLang); } catch (e) {}
+    }
+  }
+
+  if (langToggle) {
+    langToggle.addEventListener("click", function () {
+      applyLanguage(currentLang === "ar" ? "en" : "ar", true);
+    });
+  }
+
+  /* 3. Mobile Navigation */
+  var mobileMenuBtn = document.getElementById("mobile-menu-btn");
+  var mobileDrawer = document.getElementById("mobile-drawer");
+  function setDrawerOpen(open) {
+    if (!mobileMenuBtn || !mobileDrawer) return;
+    mobileMenuBtn.setAttribute("aria-expanded", String(open));
+    mobileDrawer.hidden = !open;
+  }
+  if (mobileMenuBtn && mobileDrawer) {
+    mobileMenuBtn.addEventListener("click", function () {
+      setDrawerOpen(mobileMenuBtn.getAttribute("aria-expanded") !== "true");
+    });
+    document.querySelectorAll(".mobile-nav-link").forEach(function (link) {
+      link.addEventListener("click", function () { setDrawerOpen(false); });
+    });
+    window.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") setDrawerOpen(false);
+    });
+  }
+
+  /* 4. Scroll Reveal */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll(".reveal-up"));
+  function revealInOrAboveViewport() {
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    for (var i = revealEls.length - 1; i >= 0; i--) {
+      var el = revealEls[i];
+      if (el.classList.contains("is-visible")) { revealEls.splice(i, 1); continue; }
+      if (el.getBoundingClientRect().top <= vh + 80) {
+        el.classList.add("is-visible");
+        revealEls.splice(i, 1);
+      }
+    }
+  }
+  if ("IntersectionObserver" in window && !prefersReducedMotion) {
+    var revealObs = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.01, rootMargin: "120px 0px 120px 0px" });
+    revealEls.forEach(function (el) { revealObs.observe(el); });
+    window.addEventListener("scroll", revealInOrAboveViewport, { passive: true });
+    revealInOrAboveViewport();
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+  }
+
+  /* 5. Spotlight & Tilt */
+  document.querySelectorAll(".spotlight-card").forEach(function (card) {
+    card.addEventListener("pointermove", function (e) {
+      var rect = card.getBoundingClientRect();
+      card.style.setProperty("--mouse-x", e.clientX - rect.left + "px");
+      card.style.setProperty("--mouse-y", e.clientY - rect.top + "px");
+    });
+  });
+
+  if (!prefersReducedMotion && window.matchMedia("(pointer: fine)").matches) {
+    var prismStage = document.getElementById("hero-prism-stage");
+    var prismCore = prismStage ? prismStage.querySelector(".prism-core") : null;
+    if (prismStage && prismCore) {
+      prismStage.addEventListener("pointermove", function (e) {
+        var r = prismStage.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        prismCore.style.transform = "rotateY(" + (x * 14).toFixed(2) + "deg) rotateX(" + (-y * 14).toFixed(2) + "deg)";
+      });
+      prismStage.addEventListener("pointerleave", function () {
+        prismCore.style.transform = "rotateY(0deg) rotateX(0deg)";
+      });
+    }
+    document.querySelectorAll(".tilt-card").forEach(function (card) {
+      card.addEventListener("pointermove", function (e) {
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = "perspective(900px) rotateY(" + (x * 5).toFixed(2) + "deg) rotateX(" + (-y * 5).toFixed(2) + "deg) translateY(-3px)";
+      });
+      card.addEventListener("pointerleave", function () { card.style.transform = ""; });
+    });
+  }
+
+  /* 6. Hydrate Team Images & Contact */
+  ["bassem", "taha"].forEach(function (key) {
+    var founder = config.team && config.team[key];
+    if (founder && founder.image) {
+      document.querySelectorAll('[data-avatar="' + key + '"]').forEach(function (frame) {
+        var img = frame.querySelector(".avatar-img");
+        var monogram = frame.querySelector(".avatar-monogram");
+        if (!img) return;
+        img.addEventListener("load", function () { img.hidden = false; if (monogram) monogram.hidden = true; });
+        img.addEventListener("error", function () { img.hidden = true; if (monogram) monogram.hidden = false; });
+        img.src = founder.image;
+      });
+    }
+  });
+
+  if (config.contact) {
+    var emailLink = document.getElementById("contact-email-link");
+    var copyBtn = document.getElementById("copy-email-btn");
+    var socialsContainer = document.getElementById("contact-socials");
+    if (emailLink && config.contact.email) {
+      emailLink.textContent = config.contact.email;
+      emailLink.href = "mailto:" + config.contact.email;
+    }
+    if (copyBtn && config.contact.email) {
+      copyBtn.addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(config.contact.email).then(function () {
+            copyBtn.textContent = t("copiedBtn");
+            setTimeout(function () { copyBtn.textContent = t("copyBtn"); }, 1800);
+          });
+        }
+      });
+    }
+    if (socialsContainer && Array.isArray(config.contact.socials)) {
+      socialsContainer.innerHTML = "";
+      config.contact.socials.forEach(function (item) {
+        var a = document.createElement("a");
+        a.className = "social-chip";
+        a.href = item.href || "#";
+        a.textContent = item.label;
+        if (item.href && item.href !== "#") { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+        socialsContainer.appendChild(a);
+      });
+    }
+  }
+
+  /* 7. MC Cola Video Player */
+  var videoStage = document.getElementById("mc-video-stage");
+  var videoEl = document.getElementById("mc-video");
+  var fallbackBox = document.getElementById("mc-video-fallback");
+  var fallbackTitle = document.getElementById("mc-fallback-title");
+  var playlistEl = document.getElementById("mc-video-playlist");
+  var playBtn = document.getElementById("mc-play-btn");
+  var stagePlayBtn = document.getElementById("mc-stage-play");
+  var muteBtn = document.getElementById("mc-mute-btn");
+  var volumeSlider = document.getElementById("mc-volume");
+  var progressWrap = document.getElementById("mc-progress-wrap");
+  var progressFill = document.getElementById("mc-progress-fill");
+  var progressBuffer = document.getElementById("mc-progress-buffer");
+  var timeReadout = document.getElementById("mc-time-readout");
+  var speedBtn = document.getElementById("mc-speed-btn");
+  var fullscreenBtn = document.getElementById("mc-fullscreen-btn");
+  var localInputA = document.getElementById("mc-local-video-input");
+  var localInputB = document.getElementById("mc-local-video-add");
+
+  var mcVideos = (config.projects && config.projects.mcCola && config.projects.mcCola.videos) ? config.projects.mcCola.videos.slice() : [];
+  var activeVideoIndex = 0, speeds = [1, 1.25, 1.5, 0.75], speedIdx = 0;
+
+  function formatTime(sec) {
+    if (!isFinite(sec) || sec < 0) return "00:00";
+    return String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(Math.floor(sec % 60)).padStart(2, "0");
+  }
+  function syncPlayState() {
+    if (!videoEl || !videoStage || !playBtn) return;
+    var playing = !videoEl.paused && !videoEl.ended;
+    videoStage.classList.toggle("is-playing", playing);
+    var ip = playBtn.querySelector(".icon-play"), ipa = playBtn.querySelector(".icon-pause");
+    if (ip) ip.hidden = playing;
+    if (ipa) ipa.hidden = !playing;
+  }
+  function syncMuteState() {
+    if (!videoEl || !muteBtn) return;
+    var muted = videoEl.muted || videoEl.volume === 0;
+    var iv = muteBtn.querySelector(".icon-vol"), im = muteBtn.querySelector(".icon-muted");
+    if (iv) iv.hidden = muted;
+    if (im) im.hidden = !muted;
+  }
+  function showFallback(show, title) {
+    if (!fallbackBox || !videoStage) return;
+    fallbackBox.hidden = !show;
+    videoStage.classList.toggle("has-fallback", show);
+    if (fallbackTitle && title) fallbackTitle.textContent = title;
+  }
+  function renderPlaylist() {
+    if (!playlistEl) return;
+    var isAr = currentLang === "ar";
+    playlistEl.innerHTML = "";
+    mcVideos.forEach(function (item, index) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "playlist-item" + (index === activeVideoIndex ? " is-active" : "");
+      btn.setAttribute("role", "listitem");
+      var top = document.createElement("div");
+      top.className = "playlist-item-top";
+      top.innerHTML = "<span>" + (isAr ? "نسخة " : "Cut ") + String(index + 1).padStart(2, "0") + "</span><span>" + ((isAr && item.durationLabelAr) ? item.durationLabelAr : (item.durationLabel || "Video")) + "</span>";
+      var title = document.createElement("strong");
+      title.className = "playlist-item-title";
+      title.textContent = (isAr && item.titleAr) ? item.titleAr : item.title;
+      var sub = document.createElement("span");
+      sub.className = "playlist-item-sub";
+      sub.textContent = (isAr && item.subtitleAr) ? item.subtitleAr : (item.subtitle || "");
+      btn.appendChild(top); btn.appendChild(title); btn.appendChild(sub);
+      btn.addEventListener("click", function () { loadVideo(index, true); });
+      playlistEl.appendChild(btn);
+    });
+  }
+  function loadVideo(index, autoplay) {
+    if (!videoEl || !mcVideos[index]) return;
+    activeVideoIndex = index;
+    var item = mcVideos[index];
+    if (progressFill) progressFill.style.width = "0%";
+    if (progressBuffer) progressBuffer.style.width = "0%";
+    if (timeReadout) timeReadout.textContent = "00:00 / 00:00";
+    showFallback(false, (currentLang === "ar" && item.titleAr) ? item.titleAr : item.title);
+    videoEl.src = item.src;
+    if (item.poster) videoEl.poster = item.poster; else videoEl.removeAttribute("poster");
+    videoEl.load();
+    renderPlaylist();
+    if (autoplay) { var p = videoEl.play(); if (p && p.catch) p.catch(function () {}); }
+    syncPlayState();
+  }
+  function togglePlay() {
+    if (!videoEl || !videoStage || videoStage.classList.contains("has-fallback")) return;
+    if (videoEl.paused || videoEl.ended) videoEl.play().catch(function () {}); else videoEl.pause();
+  }
+  if (videoEl) {
+    videoEl.addEventListener("error", function () {
+      var item = mcVideos[activeVideoIndex];
+      showFallback(true, item ? ((currentLang === "ar" && item.titleAr) ? item.titleAr : item.title) : "MC Cola Video");
+      syncPlayState();
+    });
+    videoEl.addEventListener("loadedmetadata", function () {
+      showFallback(false);
+      if (timeReadout) timeReadout.textContent = "00:00 / " + formatTime(videoEl.duration);
+    });
+    videoEl.addEventListener("timeupdate", function () {
+      if (!videoEl.duration) return;
+      var pct = (videoEl.currentTime / videoEl.duration) * 100;
+      if (progressFill) progressFill.style.width = pct.toFixed(2) + "%";
+      if (timeReadout) timeReadout.textContent = formatTime(videoEl.currentTime) + " / " + formatTime(videoEl.duration);
+    });
+    videoEl.addEventListener("progress", function () {
+      if (!videoEl.duration || !videoEl.buffered.length || !progressBuffer) return;
+      progressBuffer.style.width = Math.min(100, (videoEl.buffered.end(videoEl.buffered.length - 1) / videoEl.duration) * 100).toFixed(2) + "%";
+    });
+    videoEl.addEventListener("play", syncPlayState);
+    videoEl.addEventListener("pause", syncPlayState);
+    videoEl.addEventListener("ended", syncPlayState);
+    videoEl.addEventListener("click", togglePlay);
+  }
+  if (playBtn) playBtn.addEventListener("click", togglePlay);
+  if (stagePlayBtn) stagePlayBtn.addEventListener("click", togglePlay);
+  if (muteBtn && videoEl) muteBtn.addEventListener("click", function () { videoEl.muted = !videoEl.muted; syncMuteState(); });
+  if (volumeSlider && videoEl) volumeSlider.addEventListener("input", function () { videoEl.volume = Number(volumeSlider.value); videoEl.muted = videoEl.volume === 0; syncMuteState(); });
+  if (progressWrap && videoEl) progressWrap.addEventListener("click", function (e) {
+    if (!videoEl.duration) return;
+    var r = progressWrap.getBoundingClientRect();
+    videoEl.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * videoEl.duration;
+  });
+  if (speedBtn && videoEl) speedBtn.addEventListener("click", function () {
+    speedIdx = (speedIdx + 1) % speeds.length;
+    videoEl.playbackRate = speeds[speedIdx];
+    speedBtn.textContent = speeds[speedIdx] + "x";
+  });
+  if (fullscreenBtn && videoStage) fullscreenBtn.addEventListener("click", function () {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (videoStage.requestFullscreen) videoStage.requestFullscreen();
+  });
+  function handleLocalFiles(files) {
+    if (!files || !files.length) return;
+    var start = mcVideos.length;
+    for (var i = 0; i < files.length; i++) {
+      mcVideos.push({ id: "local-" + Date.now() + "-" + i, title: files[i].name.replace(/\.[^/.]+$/, ""), subtitle: "Local Preview File", src: URL.createObjectURL(files[i]), durationLabel: "Local" });
+    }
+    loadVideo(start, true);
+  }
+  if (localInputA) localInputA.addEventListener("change", function (e) { handleLocalFiles(e.target.files); });
+  if (localInputB) localInputB.addEventListener("change", function (e) { handleLocalFiles(e.target.files); });
+  if (mcVideos.length) loadVideo(0, false);
+
+  /* 8. Besso Sneakers */
+  var bissoExpandBtn = document.getElementById("bisso-expand-btn");
+  var bissoDetailsPanel = document.getElementById("bisso-details-panel");
+  var bissoLiveLink = document.getElementById("bisso-live-link");
+  var bissoPreviewImg = document.getElementById("bisso-preview-img");
+  var bissoPlaceholder = document.getElementById("bisso-preview-placeholder");
+  var bissoGallery = document.getElementById("bisso-gallery");
+  var bissoCfg = config.projects && config.projects.bissoSneakers;
+
+  function renderBissoGallery() {
+    if (!bissoCfg || !bissoGallery || !Array.isArray(bissoCfg.mediaGallery)) return;
+    var isAr = currentLang === "ar";
+    bissoGallery.innerHTML = "";
+    bissoCfg.mediaGallery.forEach(function (entry) {
+      var card = document.createElement("figure");
+      card.className = "bisso-gallery-card";
+      card.style.margin = "0";
+      var media = document.createElement("div");
+      media.className = "bisso-gallery-media";
+      var img = document.createElement("img");
+      img.alt = (isAr && entry.titleAr) ? entry.titleAr : (entry.title || "Besso Sneakers");
+      img.hidden = true;
+      var emptyLabel = document.createElement("span");
+      emptyLabel.innerHTML = (isAr ? "ضع الصورة في " : "Drop image at ") + "<code>" + (entry.src || "") + "</code>";
+      img.addEventListener("load", function () { img.hidden = false; emptyLabel.hidden = true; });
+      img.addEventListener("error", function () { img.hidden = true; emptyLabel.hidden = false; });
+      if (entry.src) img.src = entry.src;
+      media.appendChild(img); media.appendChild(emptyLabel);
+      var caption = document.createElement("figcaption");
+      caption.className = "bisso-gallery-caption";
+      caption.innerHTML = "<strong>" + ((isAr && entry.titleAr) ? entry.titleAr : entry.title) + "</strong><span>" + ((isAr && entry.captionAr) ? entry.captionAr : entry.caption) + "</span>";
+      card.appendChild(media); card.appendChild(caption);
+      bissoGallery.appendChild(card);
+    });
+  }
+
+  if (bissoCfg) {
+    if (bissoCfg.projectUrl && bissoLiveLink) { bissoLiveLink.href = bissoCfg.projectUrl; bissoLiveLink.hidden = false; }
+    if (bissoCfg.previewImage && bissoPreviewImg && bissoPlaceholder) {
+      bissoPreviewImg.addEventListener("load", function () { bissoPreviewImg.hidden = false; bissoPlaceholder.hidden = true; });
+      bissoPreviewImg.addEventListener("error", function () { bissoPreviewImg.hidden = true; bissoPlaceholder.hidden = false; });
+      bissoPreviewImg.src = bissoCfg.previewImage;
+    }
+    renderBissoGallery();
+  }
+
+  if (bissoExpandBtn && bissoDetailsPanel) {
+    bissoExpandBtn.addEventListener("click", function () {
+      var expanded = bissoExpandBtn.getAttribute("aria-expanded") === "true";
+      bissoExpandBtn.setAttribute("aria-expanded", String(!expanded));
+      bissoDetailsPanel.hidden = expanded;
+      var labelSpan = bissoExpandBtn.querySelector("span");
+      if (labelSpan) labelSpan.textContent = expanded ? t("viewDetails") : t("hideDetails");
+    });
+  }
+
+  /* 9. Contact Form */
+  var contactForm = document.getElementById("contact-form");
+  var formStatus = document.getElementById("form-status");
+  if (contactForm && formStatus) {
+    contactForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = document.getElementById("contact-name").value.trim();
+      var email = document.getElementById("contact-email").value.trim();
+      var service = document.getElementById("contact-service").value;
+      var message = document.getElementById("contact-message").value.trim();
+      if (!name || !email || !message) { formStatus.textContent = t("formErrRequired"); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { formStatus.textContent = t("formErrEmail"); return; }
+      var targetEmail = (config.contact && config.contact.email) || "hello@nexorastudio.com";
+      var subject = encodeURIComponent("[NEXORA STUDIO] Inquiry from " + name + " — " + service);
+      var body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\nFocus: " + service + "\n\n" + message);
+      formStatus.textContent = t("formPrepared").replace("{email}", targetEmail);
+      window.location.href = "mailto:" + targetEmail + "?subject=" + subject + "&body=" + body;
+    });
+  }
+
+  // Initialize language on load
+  applyLanguage(currentLang, false);
+})();
+  </script>
 </body>
 </html>
